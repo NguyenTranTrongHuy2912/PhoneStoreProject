@@ -24,3 +24,13 @@ dist-ssr
 *.sln
 *.sw?
 backend/uploads/
+
+# Graphify
+graphify-out/
+
+# Các biến thể của .env
+.env.*
+!.env.example
+
+# Test coverage
+coverage/
