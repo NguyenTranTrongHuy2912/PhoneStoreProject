@@ -2,7 +2,8 @@ const express = require('express');
 const multer = require('multer');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const cloudinary = require('cloudinary').v2;
-
+const { protect } = require('../middleware/auth');
+const { adminCheck } = require('../middleware/adminCheck');
 const router = express.Router();
 
 // Configure Cloudinary
@@ -21,18 +22,21 @@ const storage = new CloudinaryStorage({
   },
 });
 
-const upload = multer({ storage: storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // tối đa 5 MB
+});
 
-router.post('/', upload.single('file'), (req, res) => {
-    if (!req.file) {
-        return res.status(400).json({ success: false, message: 'No file uploaded' });
-    }
-    
-    // Cloudinary returns the secure url in req.file.path
-    res.json({
-        success: true,
-        url: req.file.path,
-    });
+router.post('/', protect, adminCheck, upload.single('file'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ success: false, message: 'No file uploaded' });
+  }
+
+  // Cloudinary returns the secure url in req.file.path
+  res.json({
+    success: true,
+    url: req.file.path,
+  });
 });
 
 module.exports = router;
