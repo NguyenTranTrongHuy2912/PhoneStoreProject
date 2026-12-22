@@ -2,30 +2,27 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { vnpayService } from '@/services/vnpayService';
 import { useCartStore } from '@/store/cartStore';
-import { useAuthStore } from '@/store/authStore';
-import { useNotificationStore } from '@/store/notificationStore';
 import { formatPrice } from '@/lib/formatters';
 
 /**
  * VnpayReturnPage
  * Trang này là return URL mà backend redirect về sau khi VNPay xử lý.
- * Backend đã xác thực chữ ký và gắn ?success=1|0&responseCode=...
+ * Backend đã xác thực chữ ký và gắn ?success=1|0&orderId=...&responseCode=...
+ * Trang này KHÔNG tin các tham số trên URL: nó hỏi lại server trạng thái đơn.
  */
 function VnpayReturnPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { clearCart } = useCartStore();
-  const { user } = useAuthStore();
-  const { addNotification } = useNotificationStore();
 
   const [status, setStatus] = useState('loading'); // 'loading' | 'success' | 'failed'
-  const [orderId, setOrderId] = useState(null);
-  const [pendingOrder, setPendingOrder] = useState(null);
+  const [order, setOrder] = useState(null);
+  const orderId = order?._id || null;
+  const transactionId = order?.vnpayTransactionId || '';
 
   const success = searchParams.get('success') === '1';
   const responseCode = searchParams.get('responseCode') || '';
-  const transactionId = searchParams.get('transactionId') || '';
-  const orderInfo = searchParams.get('orderInfo') || '';
+  const orderIdParam = searchParams.get('orderId') || '';
 
   // Bảng mã lỗi VNPay
   const VNPAY_RESPONSE_CODES = {
@@ -45,41 +42,21 @@ function VnpayReturnPage() {
   };
 
   useEffect(() => {
-    const raw = sessionStorage.getItem('vnpay_pending_order');
-    if (raw) {
-      try {
-        setPendingOrder(JSON.parse(raw));
-      } catch (_) {}
-    }
+    // Dữ liệu cũ của luồng thanh toán trước đây (nếu còn)
+    sessionStorage.removeItem('vnpay_pending_order');
 
-    if (!success) {
+    if (!success || !orderIdParam) {
       setStatus('failed');
       return;
     }
 
-    // Thanh toán thành công -> xác nhận tạo đơn hàng
+    // Hỏi server: đơn đã được VNPay xác nhận thanh toán chưa?
     const confirm = async () => {
-      if (!raw) {
-        // Không tìm thấy dữ liệu chờ -> redirect order history
-        setStatus('success');
-        clearCart();
-        sessionStorage.removeItem('vnpay_pending_order');
-        return;
-      }
-
       try {
-        const pending = JSON.parse(raw);
-        const res = await vnpayService.confirmOrder({
-          ...pending,
-          transactionId,
-          responseCode,
-          orderInfo,
-        });
-
+        const res = await vnpayService.confirmOrder({ orderId: orderIdParam });
         if (res.success) {
-          setOrderId(res.data._id);
+          setOrder(res.data);
           clearCart();
-          sessionStorage.removeItem('vnpay_pending_order');
           setStatus('success');
         } else {
           setStatus('failed');
@@ -147,10 +124,10 @@ function VnpayReturnPage() {
                   <span className="font-mono font-semibold text-gray-900 text-xs">{orderId}</span>
                 </div>
               )}
-              {pendingOrder?.totalAmount && (
+              {order?.totalAmount && (
                 <div className="flex justify-between text-gray-600">
                   <span>Số tiền thanh toán</span>
-                  <span className="font-bold text-green-600">{formatPrice(pendingOrder.totalAmount)}</span>
+                  <span className="font-bold text-green-600">{formatPrice(order.totalAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-gray-600">

@@ -74,26 +74,15 @@ function CheckoutPage() {
     }
 
     try {
-      // Lưu thông tin giỏ hàng vào sessionStorage để dùng sau khi VNPay callback
-      const pendingOrder = {
+      // Server tự tính tiền từ database: chỉ gửi productId, sku, quantity
+      const result = await vnpayService.createPaymentUrl({
         items: items.map((item) => ({
           productId: item.productId,
-          name: item.product?.name || 'Sản phẩm',
-          quantity: item.quantity,
-          price: item.price,
           sku: item.sku || item.product?.variants?.[0]?.sku || '',
+          quantity: item.quantity,
         })),
-        totalAmount: getTotalPrice(),
         shippingAddress: formatAddress(data.shippingAddress),
-      };
-      sessionStorage.setItem('vnpay_pending_order', JSON.stringify(pendingOrder));
-
-      // Gọi backend tạo URL thanh toán
-      const result = await vnpayService.createPaymentUrl({
-        amount: getTotalPrice(),
-        orderDescription: `Thanh toan don hang tai PhoneStore`,
         name: user.fullname || user.email || 'KhachHang',
-        orderType: 'billpayment',
       });
 
       if (result.paymentUrl) {
