@@ -22,20 +22,38 @@ const storage = new CloudinaryStorage({
   },
 });
 
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
 const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 }, // tối đa 5 MB
+  fileFilter: (req, file, cb) => {
+    if (ALLOWED_TYPES.includes(file.mimetype)) return cb(null, true);
+    const err = new Error('Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP');
+    err.isFileFilter = true;
+    cb(err);
+  },
 });
 
-router.post('/', protect, adminCheck, upload.single('file'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ success: false, message: 'No file uploaded' });
-  }
+router.post('/', protect, adminCheck, (req, res) => {
+  upload.single('file')(req, res, (err) => {
+    if (err) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).json({ success: false, message: 'Ảnh tối đa 5 MB' });
+      }
+      if (err.isFileFilter) {
+        return res.status(400).json({ success: false, message: err.message });
+      }
+      console.error('[Upload] error:', err);
+      return res.status(500).json({ success: false, message: 'Upload thất bại' });
+    }
 
-  // Cloudinary returns the secure url in req.file.path
-  res.json({
-    success: true,
-    url: req.file.path,
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No file uploaded' });
+    }
+
+    // Cloudinary returns the secure url in req.file.path
+    res.json({ success: true, url: req.file.path });
   });
 });
 
