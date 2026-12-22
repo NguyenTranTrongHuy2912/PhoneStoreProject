@@ -37,7 +37,7 @@ exports.getUserOrders = async (req, res) => {
         const orders = await Order.find({ userId: req.params.userId })
             .populate('userId', 'fullname email phone')
             .sort({ createdAt: -1 });
-        
+
         res.status(200).json({
             success: true,
             count: orders.length,
@@ -76,7 +76,11 @@ exports.updateOrderStatus = async (req, res) => {
             { status },
             { new: true, runValidators: true }
         ).populate('userId', 'fullname email phone')
-         .populate('items.productId', 'name images brand');
+            .populate('items.productId', 'name images brand');
+
+        if (!order) {
+            return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
+        }
 
         res.status(200).json({ success: true, data: order });
     } catch (error) {
