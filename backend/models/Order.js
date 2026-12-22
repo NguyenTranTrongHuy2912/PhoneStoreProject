@@ -7,7 +7,7 @@ const orderSchema = new mongoose.Schema({
     ref: 'User',
     required: true
   },
-  // Ngày đặt hàng (Sử dụng Date cho dữ liệu như 2024-04-15...)
+  // Ngày đặt hàng
   orderDate: {
     type: Date,
     default: Date.now
@@ -26,7 +26,7 @@ const orderSchema = new mongoose.Schema({
       sku: String
     }
   ],
-  // Tổng tiền đơn hàng
+  // Tổng tiền đơn hàng (do server tính)
   totalAmount: {
     type: Number,
     required: true
@@ -36,12 +36,22 @@ const orderSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  // Phương thức thanh toán (ví dụ: "COD")
+  // Phương thức thanh toán (ví dụ: "COD", "VNPay")
   paymentMethod: {
     type: String,
     required: true
   },
-  // Trạng thái đơn hàng (ví dụ: "Processing")
+  // Trạng thái thanh toán:
+  //   unpaid  = chưa thanh toán (COD)
+  //   pending = đang chờ VNPay
+  //   paid    = VNPay xác nhận đã thanh toán
+  //   failed  = VNPay báo thất bại
+  paymentStatus: {
+    type: String,
+    enum: ['unpaid', 'pending', 'paid', 'failed'],
+    default: 'unpaid'
+  },
+  // Trạng thái đơn hàng
   status: {
     type: String,
     default: 'Processing',
@@ -52,7 +62,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     default: null
   }
-}, { 
+}, {
   timestamps: true // Tự động tạo createdAt và updatedAt
 });
 
