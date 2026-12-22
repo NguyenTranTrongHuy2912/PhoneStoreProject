@@ -1,46 +1,112 @@
 /**
  * VNPay Controller
- * Xử lý: tạo URL thanh toán VNPay, callback sau thanh toán
+ * Luồng an toàn:
+ *  1. create-payment-url: server tạo đơn (pending), tự tính tiền, trả URL thanh toán
+ *  2. callback / ipn: server kiểm tra chữ ký + số tiền, rồi mới đánh dấu "paid"
+ *  3. confirm-order: frontend chỉ HỎI trạng thái đơn, không thể tự tạo đơn "đã trả"
  */
+const mongoose = require('mongoose');
 const VnPayLibrary = require('../utils/vnpayLibrary');
 const Order = require('../models/Order');
+const { buildOrderItems } = require('../utils/orderPricing');
 
-// @desc    Tạo URL thanh toán VNPay
+const frontendUrl = () => process.env.FRONTEND_URL || 'http://localhost:5173';
+
+// Kiểm tra kết quả VNPay trả về và cập nhật đơn (idempotent).
+async function applyPaymentResult(query) {
+    const result = new VnPayLibrary().getFullResponseData(query, process.env.VNPAY_HASH_SECRET);
+
+    // Sai chữ ký thì getFullResponseData không trả orderId
+    if (!result.orderId) {
+        return { rspCode: '97', message: 'Invalid signature', paid: false };
+    }
+    if (!mongoose.isValidObjectId(result.orderId)) {
+        return { rspCode: '01', message: 'Order not found', paid: false };
+    }
+
+    const order = await Order.findById(result.orderId);
+    if (!order) {
+        return { rspCode: '01', message: 'Order not found', paid: false };
+    }
+
+    // Số tiền VNPay trả về phải đúng bằng tổng tiền đơn trong database
+    if (Number(query.vnp_Amount) !== Math.round(order.totalAmount) * 100) {
+        return { rspCode: '04', message: 'Invalid amount', paid: false, order };
+    }
+
+    // Đã xử lý rồi (callback và IPN có thể cùng đến)
+    if (order.paymentStatus !== 'pending') {
+        return {
+            rspCode: '02',
+            message: 'Order already confirmed',
+            paid: order.paymentStatus === 'paid',
+            order,
+        };
+    }
+
+    // Chỉ cập nhật nếu đơn vẫn đang pending (tránh xử lý trùng)
+    const update = result.success
+        ? { paymentStatus: 'paid', vnpayTransactionId: result.transactionId }
+        : { paymentStatus: 'failed' };
+
+    const updated = await Order.findOneAndUpdate(
+        { _id: order._id, paymentStatus: 'pending' },
+        update,
+        { new: true }
+    );
+
+    return {
+        rspCode: '00',
+        message: 'Confirm Success',
+        paid: result.success,
+        order: updated || order,
+    };
+}
+
+// @desc    Tạo đơn (chờ thanh toán) + URL thanh toán VNPay
 // @route   POST /api/vnpay/create-payment-url
-// @access  Private (cần đăng nhập)
+// @access  Private
+// Body: { items: [{ productId, sku, quantity }], shippingAddress, name }
 exports.createPaymentUrl = async (req, res) => {
     try {
-        const { orderId, amount, orderDescription, orderType = 'billpayment', name } = req.body;
+        const { items, shippingAddress, name } = req.body;
 
-        if (!amount || amount <= 0) {
-            return res.status(400).json({ success: false, message: 'Số tiền không hợp lệ' });
+        if (!shippingAddress || !String(shippingAddress).trim()) {
+            return res.status(400).json({ success: false, message: 'Thiếu địa chỉ giao hàng' });
         }
 
+        // Giá lấy từ database, không tin số tiền từ client
+        const { items: orderItems, totalAmount } = await buildOrderItems(items);
+
+        const order = await Order.create({
+            userId: req.user._id,
+            items: orderItems,
+            totalAmount,
+            shippingAddress,
+            paymentMethod: 'VNPay',
+            paymentStatus: 'pending',
+        });
+
+        const txnRef = String(order._id);
         const pay = new VnPayLibrary();
-        
-        // Lấy timezone Việt Nam
+
         const now = new Date();
         const vnTime = new Date(now.toLocaleString('en-US', { timeZone: process.env.VNPAY_TIMEZONE || 'Asia/Ho_Chi_Minh' }));
-        
         const formatDate = (date) => {
             const pad = (n) => String(n).padStart(2, '0');
             return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
         };
 
-        // Tạo txnRef: dùng timestamp để unique (tương tự DateTime.Now.Ticks trong C#)
-        const txnRef = Date.now().toString();
-
-        // Thêm các tham số theo đúng spec VNPay
         pay.addRequestData('vnp_Version', process.env.VNPAY_VERSION || '2.1.0');
         pay.addRequestData('vnp_Command', process.env.VNPAY_COMMAND || 'pay');
         pay.addRequestData('vnp_TmnCode', process.env.VNPAY_TMN_CODE);
-        pay.addRequestData('vnp_Amount', String(Math.round(amount) * 100)); // VNPay tính theo đơn vị 1/100 VND
+        pay.addRequestData('vnp_Amount', String(Math.round(totalAmount) * 100));
         pay.addRequestData('vnp_CreateDate', formatDate(vnTime));
         pay.addRequestData('vnp_CurrCode', process.env.VNPAY_CURR_CODE || 'VND');
         pay.addRequestData('vnp_IpAddr', VnPayLibrary.getIpAddress(req));
         pay.addRequestData('vnp_Locale', process.env.VNPAY_LOCALE || 'vn');
-        pay.addRequestData('vnp_OrderInfo', `${name || 'KhachHang'} thanh toan don hang ${orderId || txnRef}`);
-        pay.addRequestData('vnp_OrderType', orderType);
+        pay.addRequestData('vnp_OrderInfo', `${String(name || 'KhachHang').slice(0, 50)} thanh toan don hang ${txnRef}`);
+        pay.addRequestData('vnp_OrderType', 'billpayment');
         pay.addRequestData('vnp_ReturnUrl', process.env.VNPAY_RETURN_URL);
         pay.addRequestData('vnp_TxnRef', txnRef);
 
@@ -49,78 +115,79 @@ exports.createPaymentUrl = async (req, res) => {
             process.env.VNPAY_HASH_SECRET
         );
 
-        res.status(200).json({
-            success: true,
-            paymentUrl,
-            txnRef, // Trả về để frontend lưu lại đối chiếu
-        });
+        res.status(200).json({ success: true, paymentUrl, orderId: txnRef, txnRef });
     } catch (error) {
+        if (error.status) {
+            return res.status(error.status).json({ success: false, message: error.message });
+        }
         console.error('[VNPay] createPaymentUrl error:', error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: 'Lỗi máy chủ' });
     }
 };
 
-// @desc    Callback từ VNPay sau khi người dùng thanh toán
+// @desc    Trình duyệt khách quay về từ VNPay
 // @route   GET /api/vnpay/callback
-// @access  Public (VNPay gọi trực tiếp)
+// @access  Public
 exports.paymentCallback = async (req, res) => {
     try {
-        const pay = new VnPayLibrary();
-        const response = pay.getFullResponseData(req.query, process.env.VNPAY_HASH_SECRET);
+        const r = await applyPaymentResult(req.query);
 
-        // Redirect về frontend với kết quả
-        const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
         const params = new URLSearchParams({
-            success: response.success ? '1' : '0',
-            orderId: response.orderId || '',
-            transactionId: response.transactionId || '',
-            responseCode: response.vnPayResponseCode || '',
-            orderInfo: response.orderDescription || '',
+            success: r.paid ? '1' : '0',
+            orderId: r.order ? String(r.order._id) : '',
+            responseCode: String(req.query.vnp_ResponseCode || ''),
         });
-
-        res.redirect(`${frontendUrl}/checkout/vnpay-return?${params.toString()}`);
+        res.redirect(`${frontendUrl()}/checkout/vnpay-return?${params.toString()}`);
     } catch (error) {
         console.error('[VNPay] callback error:', error);
-        res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/checkout/vnpay-return?success=0&responseCode=99`);
+        res.redirect(`${frontendUrl()}/checkout/vnpay-return?success=0&responseCode=99`);
     }
 };
 
-// @desc    Frontend gọi để lưu đơn hàng sau khi VNPay callback thành công
+// @desc    VNPay gọi từ server của họ (cần URL public, đăng ký trong trang quản trị VNPay)
+// @route   GET /api/vnpay/ipn
+// @access  Public
+exports.paymentIpn = async (req, res) => {
+    try {
+        const r = await applyPaymentResult(req.query);
+        res.status(200).json({ RspCode: r.rspCode, Message: r.message });
+    } catch (error) {
+        console.error('[VNPay] ipn error:', error);
+        res.status(200).json({ RspCode: '99', Message: 'Unknown error' });
+    }
+};
+
+// @desc    Frontend hỏi trạng thái đơn sau khi quay về từ VNPay
 // @route   POST /api/vnpay/confirm-order
 // @access  Private
+// Body: { orderId }
 exports.confirmOrder = async (req, res) => {
     try {
-        const userId = req.user._id;
-        const { items, totalAmount, shippingAddress, transactionId, responseCode, orderInfo } = req.body;
+        const { orderId } = req.body;
+        if (!mongoose.isValidObjectId(orderId)) {
+            return res.status(400).json({ success: false, message: 'Mã đơn hàng không hợp lệ' });
+        }
 
-        if (responseCode !== '00') {
+        const order = await Order.findOne({ _id: orderId, userId: req.user._id });
+        if (!order) {
+            return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
+        }
+
+        if (order.paymentStatus !== 'paid') {
             return res.status(400).json({
                 success: false,
-                message: 'Giao dịch VNPay không thành công',
-                responseCode,
+                message: 'Đơn hàng chưa được thanh toán',
+                paymentStatus: order.paymentStatus,
             });
         }
 
-        if (!items || items.length === 0) {
-            return res.status(400).json({ success: false, message: 'Giỏ hàng rỗng' });
-        }
-
-        const order = await Order.create({
-            userId,
-            items,
-            totalAmount,
-            shippingAddress,
-            paymentMethod: 'VNPay',
-            vnpayTransactionId: transactionId,
-        });
-
-        res.status(201).json({
+        res.status(200).json({
             success: true,
-            message: 'Đơn hàng VNPay đã được tạo thành công!',
+            message: 'Đơn hàng VNPay đã thanh toán thành công!',
             data: order,
         });
     } catch (error) {
         console.error('[VNPay] confirmOrder error:', error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: 'Lỗi máy chủ' });
     }
 };

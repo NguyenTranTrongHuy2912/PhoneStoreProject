@@ -1,20 +1,45 @@
 const Order = require('../models/Order');
+const { buildOrderItems } = require('../utils/orderPricing');
 
-// @desc    Tạo đơn hàng mới (Checkout)
+const isAdmin = (user) => user.role === 'admin';
+
+const sendError = (res, error, context) => {
+    if (error.status) {
+        return res.status(error.status).json({ success: false, message: error.message });
+    }
+    if (error.name === 'CastError') {
+        return res.status(400).json({ success: false, message: 'ID không hợp lệ' });
+    }
+    console.error(`[Order] ${context}:`, error);
+    return res.status(500).json({ success: false, message: 'Lỗi máy chủ' });
+};
+
+// @desc    Tạo đơn hàng mới (COD). VNPay đi qua /api/vnpay/create-payment-url
 // @route   POST /api/orders
 exports.createOrder = async (req, res) => {
     try {
-        // Lấy userId từ JWT token (req.user) thay vì body để đảm bảo bảo mật
         const userId = req.user._id;
-        const { items, totalAmount, shippingAddress, paymentMethod } = req.body;
+        const { items, shippingAddress, paymentMethod } = req.body;
 
-        if (!items || items.length === 0) {
-            return res.status(400).json({ success: false, message: "Giỏ hàng rỗng" });
+        if (!shippingAddress || !String(shippingAddress).trim()) {
+            return res.status(400).json({ success: false, message: 'Thiếu địa chỉ giao hàng' });
         }
+        if (!paymentMethod) {
+            return res.status(400).json({ success: false, message: 'Thiếu phương thức thanh toán' });
+        }
+        if (paymentMethod === 'VNPay') {
+            return res.status(400).json({
+                success: false,
+                message: 'Thanh toán VNPay phải tạo đơn qua /api/vnpay/create-payment-url'
+            });
+        }
+
+        // Giá và tổng tiền do server tính, bỏ qua totalAmount từ client
+        const { items: orderItems, totalAmount } = await buildOrderItems(items);
 
         const order = await Order.create({
             userId,
-            items,
+            items: orderItems,
             totalAmount,
             shippingAddress,
             paymentMethod
@@ -22,18 +47,22 @@ exports.createOrder = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Đặt hàng thành công!",
+            message: 'Đặt hàng thành công!',
             data: order
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'createOrder');
     }
 };
 
-// @desc    Lấy danh sách đơn hàng của một User (Lịch sử mua hàng)
+// @desc    Lịch sử mua hàng của một User (chỉ chính chủ hoặc admin)
 // @route   GET /api/orders/user/:userId
 exports.getUserOrders = async (req, res) => {
     try {
+        if (req.params.userId !== String(req.user._id) && !isAdmin(req.user)) {
+            return res.status(403).json({ success: false, message: 'Không có quyền xem đơn hàng này' });
+        }
+
         const orders = await Order.find({ userId: req.params.userId })
             .populate('userId', 'fullname email phone')
             .sort({ createdAt: -1 });
@@ -44,29 +73,34 @@ exports.getUserOrders = async (req, res) => {
             data: orders
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'getUserOrders');
     }
 };
 
-// @desc    Lấy chi tiết một đơn hàng
+// @desc    Chi tiết một đơn hàng (chỉ chủ đơn hoặc admin)
 // @route   GET /api/orders/:id
 exports.getOrderById = async (req, res) => {
     try {
         const order = await Order.findById(req.params.id)
-            .populate('userId', 'fullname email phone') // Lấy thông tin khách hàng
-            .populate('items.productId', 'name images brand'); // Lấy thêm ảnh sản phẩm
+            .populate('userId', 'fullname email phone')
+            .populate('items.productId', 'name images brand');
 
         if (!order) {
-            return res.status(404).json({ success: false, message: "Không tìm thấy đơn hàng" });
+            return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
+        }
+
+        const ownerId = String(order.userId?._id ?? order.userId);
+        if (ownerId !== String(req.user._id) && !isAdmin(req.user)) {
+            return res.status(403).json({ success: false, message: 'Không có quyền xem đơn hàng này' });
         }
 
         res.status(200).json({ success: true, data: order });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'getOrderById');
     }
 };
 
-// @desc    Cập nhật trạng thái đơn hàng (Dành cho Admin)
+// @desc    Cập nhật trạng thái đơn hàng (Admin)
 // @route   PUT /api/orders/:id/status
 exports.updateOrderStatus = async (req, res) => {
     try {
@@ -76,7 +110,7 @@ exports.updateOrderStatus = async (req, res) => {
             { status },
             { new: true, runValidators: true }
         ).populate('userId', 'fullname email phone')
-            .populate('items.productId', 'name images brand');
+         .populate('items.productId', 'name images brand');
 
         if (!order) {
             return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
@@ -84,15 +118,18 @@ exports.updateOrderStatus = async (req, res) => {
 
         res.status(200).json({ success: true, data: order });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        if (error.name === 'ValidationError') {
+            return res.status(400).json({ success: false, message: 'Trạng thái không hợp lệ' });
+        }
+        sendError(res, error, 'updateOrderStatus');
     }
 };
 
-// @desc    Lấy danh sách tất cả đơn hàng (Admin)
+// @desc    Tất cả đơn hàng (Admin). Ẩn các đơn VNPay đang chờ thanh toán.
 // @route   GET /api/orders
 exports.getAllOrders = async (req, res) => {
     try {
-        const orders = await Order.find()
+        const orders = await Order.find({ paymentStatus: { $ne: 'pending' } })
             .populate('userId', 'fullname email phone')
             .populate('items.productId', 'name images brand')
             .sort({ createdAt: -1 });
@@ -103,6 +140,6 @@ exports.getAllOrders = async (req, res) => {
             data: orders
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'getAllOrders');
     }
 };
