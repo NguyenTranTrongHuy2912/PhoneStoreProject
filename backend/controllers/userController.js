@@ -1,24 +1,53 @@
+const crypto = require('crypto');
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const { generateToken } = require('../middleware/auth');
 const sendEmail = require('../utils/sendEmail');
+
+// Không bao giờ trả các trường này về client
+const HIDDEN_FIELDS = '-password -resetPasswordOtp -resetPasswordOtpExpires';
+
+const MIN_PASSWORD_LENGTH = 8; // nên khớp với validateRegister
+
+const isString = (v) => typeof v === 'string';
+
+const sendError = (res, error, context) => {
+    if (error.code === 11000) {
+        return res.status(400).json({ success: false, message: 'Email đã được sử dụng' });
+    }
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+        return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
+    }
+    console.error(`[User] ${context}:`, error);
+    return res.status(500).json({ success: false, message: 'Lỗi máy chủ' });
+};
+
+// OTP được lưu dạng băm (HMAC) chứ không lưu thẳng
+const hashOtp = (otp) =>
+    crypto.createHmac('sha256', process.env.JWT_SECRET).update(String(otp)).digest('hex');
+
+const isSelfOrAdmin = (req, id) =>
+    req.user && (String(req.user._id) === String(id) || req.user.role === 'admin');
+
 // @desc    Đăng ký người dùng mới
 // @route   POST /api/users/register
 exports.registerUser = async (req, res) => {
     try {
         const { fullname, email, password, phone } = req.body;
 
-        // 1. Kiểm tra người dùng đã tồn tại chưa
+        if (!isString(email) || !isString(password)) {
+            return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
+        }
+
         const userExists = await User.findOne({ email });
         if (userExists) {
             return res.status(400).json({ success: false, message: 'Email đã được sử dụng' });
         }
 
-        // 2. Mã hóa mật khẩu
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // 3. Tạo user mới
+        // Không nhận role từ client: luôn là mặc định của schema
         const user = await User.create({
             fullname,
             email,
@@ -26,7 +55,6 @@ exports.registerUser = async (req, res) => {
             phone
         });
 
-        // 4. Tạo JWT Token
         const token = generateToken(user._id, user.role);
 
         res.status(201).json({
@@ -41,7 +69,7 @@ exports.registerUser = async (req, res) => {
             }
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'registerUser');
     }
 };
 
@@ -51,19 +79,20 @@ exports.loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // 1. Tìm user theo email
+        if (!isString(email) || !isString(password)) {
+            return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
+        }
+
         const user = await User.findOne({ email });
         if (!user) {
             return res.status(401).json({ success: false, message: 'Email hoặc mật khẩu không đúng' });
         }
 
-        // 2. Kiểm tra mật khẩu
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return res.status(401).json({ success: false, message: 'Email hoặc mật khẩu không đúng' });
         }
 
-        // 3. Tạo JWT Token
         const token = generateToken(user._id, user.role);
 
         res.status(200).json({
@@ -78,21 +107,25 @@ exports.loginUser = async (req, res) => {
             }
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'loginUser');
     }
 };
 
-// @desc    Lấy thông tin cá nhân (Profile)
+// @desc    Lấy thông tin cá nhân (chỉ chính chủ hoặc admin)
 // @route   GET /api/users/profile/:id
 exports.getUserProfile = async (req, res) => {
     try {
-        const user = await User.findById(req.params.id).select('-password'); // Không trả về password
+        if (!isSelfOrAdmin(req, req.params.id)) {
+            return res.status(403).json({ success: false, message: 'Bạn không có quyền xem tài khoản này' });
+        }
+
+        const user = await User.findById(req.params.id).select(HIDDEN_FIELDS);
         if (!user) {
             return res.status(404).json({ success: false, message: 'Không tìm thấy người dùng' });
         }
         res.status(200).json({ success: true, data: user });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'getUserProfile');
     }
 };
 
@@ -102,7 +135,7 @@ exports.updateUserProfile = async (req, res) => {
     try {
         const { fullname, phone, avatar } = req.body;
 
-        if (!req.user || (req.user._id.toString() !== req.params.id && req.user.role !== 'admin')) {
+        if (!isSelfOrAdmin(req, req.params.id)) {
             return res.status(403).json({
                 success: false,
                 message: 'Bạn không có quyền cập nhật tài khoản này'
@@ -133,7 +166,7 @@ exports.updateUserProfile = async (req, res) => {
             }
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'updateUserProfile');
     }
 };
 
@@ -141,14 +174,14 @@ exports.updateUserProfile = async (req, res) => {
 // @route   GET /api/users
 exports.getAllUsers = async (req, res) => {
     try {
-        const users = await User.find().select('-password').sort({ createdAt: -1 });
+        const users = await User.find().select(HIDDEN_FIELDS).sort({ createdAt: -1 });
         res.status(200).json({
             success: true,
             count: users.length,
             data: users
         });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'getAllUsers');
     }
 };
 
@@ -162,7 +195,7 @@ exports.updateUserRole = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Role không hợp lệ' });
         }
 
-        if (req.user && req.user._id.toString() === req.params.id && role !== 'admin') {
+        if (req.user && String(req.user._id) === req.params.id && role !== 'admin') {
             return res.status(400).json({ success: false, message: 'Không thể tự hạ quyền admin' });
         }
 
@@ -170,7 +203,7 @@ exports.updateUserRole = async (req, res) => {
             req.params.id,
             { role },
             { new: true }
-        ).select('-password');
+        ).select(HIDDEN_FIELDS);
 
         if (!user) {
             return res.status(404).json({ success: false, message: 'Không tìm thấy người dùng' });
@@ -178,7 +211,7 @@ exports.updateUserRole = async (req, res) => {
 
         res.status(200).json({ success: true, data: user });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'updateUserRole');
     }
 };
 
@@ -186,7 +219,7 @@ exports.updateUserRole = async (req, res) => {
 // @route   DELETE /api/users/:id
 exports.deleteUser = async (req, res) => {
     try {
-        if (req.user && req.user._id.toString() === req.params.id) {
+        if (req.user && String(req.user._id) === req.params.id) {
             return res.status(400).json({ success: false, message: 'Không thể tự xóa tài khoản' });
         }
 
@@ -198,30 +231,37 @@ exports.deleteUser = async (req, res) => {
         await user.deleteOne();
         res.status(200).json({ success: true, message: 'Đã xóa người dùng' });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'deleteUser');
     }
 };
 
 // @desc    Quên mật khẩu (Gửi OTP)
 // @route   POST /api/users/forgot-password
 exports.forgotPassword = async (req, res) => {
+    // Luôn trả cùng một thông báo để không lộ email nào đã đăng ký
+    const genericReply = {
+        success: true,
+        message: 'Nếu email tồn tại trong hệ thống, mã xác thực đã được gửi đến email của bạn.'
+    };
+
     try {
         const { email } = req.body;
-        const user = await User.findOne({ email });
-
-        if (!user) {
-            return res.status(404).json({ success: false, message: 'Không tìm thấy người dùng với email này' });
+        if (!isString(email)) {
+            return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
         }
 
-        // Tạo mã OTP 6 số
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
-        
-        // Lưu OTP và thời gian hết hạn (10 phút)
-        user.resetPasswordOtp = otp;
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(200).json(genericReply);
+        }
+
+        // OTP 6 số, sinh bằng bộ sinh số ngẫu nhiên an toàn
+        const otp = crypto.randomInt(100000, 1000000).toString();
+
+        user.resetPasswordOtp = hashOtp(otp);
         user.resetPasswordOtpExpires = Date.now() + 10 * 60 * 1000;
         await user.save();
 
-        // Gửi email
         const message = `Bạn đang yêu cầu khôi phục mật khẩu.\n\nMã xác thực (OTP) của bạn là: ${otp}\n\nMã này sẽ hết hạn sau 10 phút.`;
         const htmlMessage = `<p>Bạn đang yêu cầu khôi phục mật khẩu.</p>
                              <p>Mã xác thực (OTP) của bạn là: <strong>${otp}</strong></p>
@@ -234,9 +274,9 @@ exports.forgotPassword = async (req, res) => {
             htmlMessage
         });
 
-        res.status(200).json({ success: true, message: 'Mã xác thực đã được gửi đến email của bạn.' });
+        res.status(200).json(genericReply);
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'forgotPassword');
     }
 };
 
@@ -245,28 +285,36 @@ exports.forgotPassword = async (req, res) => {
 exports.resetPassword = async (req, res) => {
     try {
         const { email, otp, newPassword } = req.body;
-        
+
+        if (!isString(email) || !isString(otp) || !isString(newPassword)) {
+            return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
+        }
+        if (newPassword.length < MIN_PASSWORD_LENGTH) {
+            return res.status(400).json({
+                success: false,
+                message: `Mật khẩu phải có ít nhất ${MIN_PASSWORD_LENGTH} ký tự`
+            });
+        }
+
         const user = await User.findOne({
             email,
-            resetPasswordOtp: otp,
-            resetPasswordOtpExpires: { $gt: Date.now() } // OTP chưa hết hạn
+            resetPasswordOtp: hashOtp(otp),
+            resetPasswordOtpExpires: { $gt: Date.now() }
         });
 
         if (!user) {
             return res.status(400).json({ success: false, message: 'Mã xác thực không hợp lệ hoặc đã hết hạn.' });
         }
 
-        // Mã hóa mật khẩu mới
         const salt = await bcrypt.genSalt(10);
         user.password = await bcrypt.hash(newPassword, salt);
-        
-        // Xóa OTP
+
         user.resetPasswordOtp = null;
         user.resetPasswordOtpExpires = null;
         await user.save();
 
         res.status(200).json({ success: true, message: 'Đặt lại mật khẩu thành công. Bạn có thể đăng nhập.' });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        sendError(res, error, 'resetPassword');
     }
 };
