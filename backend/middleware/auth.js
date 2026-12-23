@@ -1,21 +1,23 @@
 const jwt = require('jsonwebtoken');
 
+// Bắt buộc phải có JWT_SECRET, không dùng khóa mặc định
+// (khóa mặc định công khai cho phép bất kỳ ai tự tạo token admin).
+const getSecret = () => {
+    if (!process.env.JWT_SECRET) {
+        throw new Error('JWT_SECRET chưa được cấu hình');
+    }
+    return process.env.JWT_SECRET;
+};
+
 /**
- * ✅ MIDDLEWARE: Xác thực JWT Token
- * 
- * Kiểm tra token trong header Authorization: "Bearer <token>"
- * Nếu valid → lưu user info vào req.user
- * Nếu không valid → trả lỗi 401
- * 
- * Sử dụng:
- *   router.get('/profile/:id', protect, getUserProfile);
+ * MIDDLEWARE: Xác thực JWT Token
+ * Header: "Authorization: Bearer <token>"
+ * Hợp lệ -> req.user = { _id, role }; không hợp lệ -> 401
  */
 exports.protect = async (req, res, next) => {
     try {
-        // 1. Lấy token từ header
-        // Header format: "Authorization: Bearer eyJhbGc..."
         const authHeader = req.headers.authorization;
-        
+
         if (!authHeader || !authHeader.startsWith('Bearer ')) {
             return res.status(401).json({
                 success: false,
@@ -23,39 +25,27 @@ exports.protect = async (req, res, next) => {
             });
         }
 
-        // 2. Tách token từ "Bearer <token>"
         const token = authHeader.split(' ')[1];
+        const decoded = jwt.verify(token, getSecret(), { algorithms: ['HS256'] });
 
-        // 3. Xác minh token (kiểm tra chữ ký)
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
-
-        // 4. Lưu user info vào request object
-        // Các middleware tiếp theo và controller có thể dùng req.user
         req.user = decoded;
-
         next();
     } catch (error) {
         return res.status(401).json({
             success: false,
-            message: 'Token không hợp lệ hoặc đã hết hạn',
-            error: error.message
+            message: 'Token không hợp lệ hoặc đã hết hạn'
         });
     }
 };
 
 /**
- * ✅ MIDDLEWARE: Tạo JWT Token
- * 
- * Được gọi từ controller để tạo token
- * Dùng khi login/register thành công
- * 
- * Ví dụ: 
+ * Tạo JWT Token (dùng khi login/register thành công)
  *   const token = generateToken(user._id, user.role);
  */
 exports.generateToken = (userId, role = 'customer') => {
     return jwt.sign(
         { _id: userId, role },
-        process.env.JWT_SECRET || 'your-secret-key',
-        { expiresIn: '7d' } // Token hết hạn sau 7 ngày
+        getSecret(),
+        { expiresIn: '7d', algorithm: 'HS256' }
     );
 };
