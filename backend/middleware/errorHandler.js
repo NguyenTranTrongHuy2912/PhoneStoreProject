@@ -1,17 +1,5 @@
 /**
- * ✅ MIDDLEWARE: Xử lý Lỗi Thống Nhất
- * 
- * Middleware này bắt tất cả lỗi từ các route
- * Và trả về response format thống nhất
- * 
- * Phải được đặt ở cuối server.js (sau tất cả routes)
- * 
- * Sử dụng:
- *   // Trong route hoặc controller, throw error:
- *   throw new Error("Something went wrong");
- *   
- *   // Hoặc dùng next(error):
- *   next(new Error("Something went wrong"));
+ * MIDDLEWARE: Xử lý lỗi thống nhất (đặt cuối server.js, sau tất cả routes)
  */
 
 class AppError extends Error {
@@ -21,21 +9,14 @@ class AppError extends Error {
     }
 }
 
-/**
- * Global Error Handler Middleware
- * Phải có 4 tham số (err, req, res, next) để Express nhận diện
- */
 exports.errorHandler = (err, req, res, next) => {
-    // Mặc định
-    let statusCode = err.statusCode || 500;
+    let statusCode = err.statusCode || err.status || 500;
     let message = err.message || 'Lỗi server';
 
-    // Xử lý từng loại lỗi cụ thể
-    
     // 1. MongoDB Duplicate Key Error (Email đã tồn tại)
     if (err.code === 11000) {
         statusCode = 400;
-        const field = Object.keys(err.keyPattern)[0];
+        const field = Object.keys(err.keyPattern || {})[0] || 'Dữ liệu';
         message = `${field} đã tồn tại trong hệ thống`;
     }
 
@@ -48,8 +29,7 @@ exports.errorHandler = (err, req, res, next) => {
     // 3. Mongoose Validation Error
     if (err.name === 'ValidationError') {
         statusCode = 400;
-        const messages = Object.values(err.errors).map(e => e.message);
-        message = messages.join(', ');
+        message = Object.values(err.errors).map((e) => e.message).join(', ');
     }
 
     // 4. JWT Token Error
@@ -64,23 +44,28 @@ exports.errorHandler = (err, req, res, next) => {
         message = 'Token đã hết hạn, vui lòng đăng nhập lại';
     }
 
-    // Trả về response thống nhất
+    // Lỗi 5xx: ghi log, và chỉ hiện chi tiết khi đang development
+    if (statusCode >= 500) {
+        console.error('[Error]', err);
+        if (process.env.NODE_ENV !== 'development') {
+            message = 'Lỗi server';
+        }
+    }
+
     return res.status(statusCode).json({
         success: false,
-        message: message,
-        statusCode: statusCode,
+        message,
+        statusCode,
         ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
     });
 };
 
 /**
  * 404 Not Found Handler
- * Dùng cho các route không tồn tại
  */
 exports.notFoundHandler = (req, res, next) => {
     const message = `Route ${req.originalUrl} không tồn tại`;
-    const err = new AppError(message, 404);
-    next(err);
+    next(new AppError(message, 404));
 };
 
 module.exports = {
