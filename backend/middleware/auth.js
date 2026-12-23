@@ -1,7 +1,8 @@
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
+const User = require('../models/User');
 
 // Bắt buộc phải có JWT_SECRET, không dùng khóa mặc định
-// (khóa mặc định công khai cho phép bất kỳ ai tự tạo token admin).
 const getSecret = () => {
     if (!process.env.JWT_SECRET) {
         throw new Error('JWT_SECRET chưa được cấu hình');
@@ -12,9 +13,14 @@ const getSecret = () => {
 /**
  * MIDDLEWARE: Xác thực JWT Token
  * Header: "Authorization: Bearer <token>"
- * Hợp lệ -> req.user = { _id, role }; không hợp lệ -> 401
+ *
+ * Sau khi token hợp lệ, đọc lại role từ database để:
+ *  - người bị xóa không còn dùng được token cũ
+ *  - người bị hạ quyền admin mất quyền ngay, không phải chờ token hết hạn
+ * req.user giữ nguyên dạng cũ: { _id: <string>, role }
  */
 exports.protect = async (req, res, next) => {
+    let decoded;
     try {
         const authHeader = req.headers.authorization;
 
@@ -26,15 +32,32 @@ exports.protect = async (req, res, next) => {
         }
 
         const token = authHeader.split(' ')[1];
-        const decoded = jwt.verify(token, getSecret(), { algorithms: ['HS256'] });
+        decoded = jwt.verify(token, getSecret(), { algorithms: ['HS256'] });
 
-        req.user = decoded;
-        next();
+        if (!mongoose.isValidObjectId(decoded._id)) {
+            throw new Error('invalid payload');
+        }
     } catch (error) {
         return res.status(401).json({
             success: false,
             message: 'Token không hợp lệ hoặc đã hết hạn'
         });
+    }
+
+    try {
+        const user = await User.findById(decoded._id).select('role');
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Tài khoản không còn tồn tại'
+            });
+        }
+
+        req.user = { _id: String(user._id), role: user.role };
+        next();
+    } catch (error) {
+        console.error('[Auth] lỗi khi kiểm tra người dùng:', error);
+        return res.status(500).json({ success: false, message: 'Lỗi máy chủ' });
     }
 };
 
