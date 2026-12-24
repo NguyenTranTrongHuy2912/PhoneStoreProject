@@ -7,7 +7,8 @@ const sendEmail = require('../utils/sendEmail');
 // Không bao giờ trả các trường này về client
 const HIDDEN_FIELDS = '-password -resetPasswordOtp -resetPasswordOtpExpires';
 
-const MIN_PASSWORD_LENGTH = 8; // nên khớp với validateRegister
+const MIN_PASSWORD_LENGTH = 8;  // khớp với validation.js
+const MAX_PASSWORD_LENGTH = 72; // bcrypt chỉ dùng tối đa 72 byte đầu
 
 const isString = (v) => typeof v === 'string';
 
@@ -289,10 +290,10 @@ exports.resetPassword = async (req, res) => {
         if (!isString(email) || !isString(otp) || !isString(newPassword)) {
             return res.status(400).json({ success: false, message: 'Dữ liệu không hợp lệ' });
         }
-        if (newPassword.length < MIN_PASSWORD_LENGTH) {
+        if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
             return res.status(400).json({
                 success: false,
-                message: `Mật khẩu phải có ít nhất ${MIN_PASSWORD_LENGTH} ký tự`
+                message: `Mật khẩu phải từ ${MIN_PASSWORD_LENGTH} đến ${MAX_PASSWORD_LENGTH} ký tự`
             });
         }
 
