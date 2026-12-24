@@ -51,11 +51,13 @@ const userSchema = new mongoose.Schema({
     // OTP để reset mật khẩu
     resetPasswordOtp: {
         type: String,
-        default: null
+        default: null,
+        select: false // không bao giờ trả ra trừ khi chủ động .select('+resetPasswordOtp')
     },
     resetPasswordOtpExpires: {
         type: Date,
-        default: null
+        default: null,
+        select: false
     }
 }, {
     timestamps: true // Tự động tạo và cập nhật createdAt, updatedAt
