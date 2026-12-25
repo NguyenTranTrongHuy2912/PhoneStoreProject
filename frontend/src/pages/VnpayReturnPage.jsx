@@ -15,14 +15,18 @@ function VnpayReturnPage() {
   const navigate = useNavigate();
   const { clearCart } = useCartStore();
 
-  const [status, setStatus] = useState('loading'); // 'loading' | 'success' | 'failed'
-  const [order, setOrder] = useState(null);
-  const orderId = order?._id || null;
-  const transactionId = order?.vnpayTransactionId || '';
-
   const success = searchParams.get('success') === '1';
   const responseCode = searchParams.get('responseCode') || '';
   const orderIdParam = searchParams.get('orderId') || '';
+
+  // Chỉ cần hỏi server khi URL báo thành công và có mã đơn
+  const canConfirm = success && !!orderIdParam;
+
+  // 'loading' | 'success' | 'failed' (thất bại ngay từ đầu nếu URL không hợp lệ)
+  const [status, setStatus] = useState(canConfirm ? 'loading' : 'failed');
+  const [order, setOrder] = useState(null);
+  const orderId = order?._id || null;
+  const transactionId = order?.vnpayTransactionId || '';
 
   // Bảng mã lỗi VNPay
   const VNPAY_RESPONSE_CODES = {
@@ -45,15 +49,15 @@ function VnpayReturnPage() {
     // Dữ liệu cũ của luồng thanh toán trước đây (nếu còn)
     sessionStorage.removeItem('vnpay_pending_order');
 
-    if (!success || !orderIdParam) {
-      setStatus('failed');
-      return;
-    }
+    if (!canConfirm) return;
+
+    let cancelled = false;
 
     // Hỏi server: đơn đã được VNPay xác nhận thanh toán chưa?
     const confirm = async () => {
       try {
         const res = await vnpayService.confirmOrder({ orderId: orderIdParam });
+        if (cancelled) return;
         if (res.success) {
           setOrder(res.data);
           clearCart();
@@ -62,13 +66,17 @@ function VnpayReturnPage() {
           setStatus('failed');
         }
       } catch (err) {
+        if (cancelled) return;
         console.error('[VNPay] confirm error:', err);
         setStatus('failed');
       }
     };
 
     confirm();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [canConfirm, orderIdParam, clearCart]);
 
   const errorMessage = VNPAY_RESPONSE_CODES[responseCode] || 'Thanh toán thất bại';
 
