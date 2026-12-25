@@ -9,7 +9,7 @@ import ConfirmModal from '@/components/admin/ConfirmModal';
 function AdminCategoryPage() {
   const { addNotification } = useNotificationStore();
   const { data, isLoading, isError } = useFetch(['admin-categories'], () => categoryService.getAll());
-  const categories = data?.data || [];
+  const categories = useMemo(() => data?.data ?? [], [data]);
 
   const [name, setName]       = useState('');
   const [slug, setSlug]       = useState('');
