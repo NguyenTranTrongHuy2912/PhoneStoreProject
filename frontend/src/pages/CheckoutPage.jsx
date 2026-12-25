@@ -7,7 +7,6 @@ import { useNotificationStore } from '@/store/notificationStore';
 import { orderService } from '@/services/orderService';
 import { vnpayService } from '@/services/vnpayService';
 import { useMutate } from '@/hooks/useFetch';
-import { PAYMENT_METHODS } from '@/lib/constants';
 
 const formatAddress = (address) => {
   const parts = [address.street, address.city, address.state, address.country]
