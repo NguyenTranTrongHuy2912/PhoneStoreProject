@@ -15,11 +15,11 @@ import { useAuthStore } from '@/store/authStore';
 import { useNotificationStore } from '@/store/notificationStore';
 
 const navItems = [
-  { label: 'Dashboard',   path: '/admin/dashboard',   icon: HiOutlineChartBar },
-  { label: 'Đơn hàng',   path: '/admin/orders',      icon: HiOutlineReceiptTax },
-  { label: 'Sản phẩm',   path: '/admin/products',    icon: HiOutlineCube },
-  { label: 'Người dùng', path: '/admin/users',        icon: HiOutlineUsers },
-  { label: 'Danh mục',   path: '/admin/categories',  icon: HiOutlineTag },
+  { label: 'Dashboard', path: '/admin/dashboard', icon: HiOutlineChartBar },
+  { label: 'Đơn hàng', path: '/admin/orders', icon: HiOutlineReceiptTax },
+  { label: 'Sản phẩm', path: '/admin/products', icon: HiOutlineCube },
+  { label: 'Người dùng', path: '/admin/users', icon: HiOutlineUsers },
+  { label: 'Danh mục', path: '/admin/categories', icon: HiOutlineTag },
 ];
 
 function AdminLayout({ title, subtitle, children, actions }) {
@@ -34,7 +34,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
     navigate('/login');
   };
 
-  const SidebarContent = () => (
+  const sidebarContent = (
     <div className="flex flex-col h-full">
       {/* Brand */}
       <div className="px-5 py-6 border-b border-white/10">
@@ -59,10 +59,9 @@ function AdminLayout({ title, subtitle, children, actions }) {
               to={item.path}
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
-                  isActive
-                    ? 'bg-indigo-500 text-white shadow-md shadow-indigo-900/30'
-                    : 'text-indigo-200 hover:bg-white/10 hover:text-white'
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${isActive
+                  ? 'bg-indigo-500 text-white shadow-md shadow-indigo-900/30'
+                  : 'text-indigo-200 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -110,7 +109,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
     <div className="bg-gray-50 min-h-screen flex">
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex flex-col w-60 bg-gradient-to-b from-indigo-950 via-indigo-900 to-indigo-950 flex-shrink-0 fixed top-0 left-0 h-full z-30">
-        <SidebarContent />
+        {sidebarContent}
       </aside>
 
       {/* Mobile sidebar overlay */}
@@ -127,7 +126,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
             >
               <HiX className="text-xl" />
             </button>
-            <SidebarContent />
+            {sidebarContent}
           </aside>
         </div>
       )}
