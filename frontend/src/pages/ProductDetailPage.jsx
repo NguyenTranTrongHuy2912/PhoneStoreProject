@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { HiOutlineStar, HiOutlineShoppingCart, HiStar, HiOutlineChevronLeft } from 'react-icons/hi';
 import { useFetch, useMutate } from '@/hooks/useFetch';

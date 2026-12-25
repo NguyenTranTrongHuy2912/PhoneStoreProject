@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { HiOutlineStar, HiOutlineShoppingCart } from 'react-icons/hi';
 import { formatPrice } from '@/lib/formatters';

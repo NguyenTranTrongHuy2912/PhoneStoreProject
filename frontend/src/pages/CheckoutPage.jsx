@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import CheckoutForm from '@/components/cart/CheckoutForm';
 import OrderSummary from '@/components/cart/OrderSummary';

@@ -1,4 +1,3 @@
-import React from 'react';
 
 // Đổi mặc định render theo dạng lưới (Grid) giống như ProductGrid
 function LoadingSkeleton({ items = 4 }) {

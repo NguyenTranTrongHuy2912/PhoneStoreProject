@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { HiOutlinePlus, HiOutlineTrash } from 'react-icons/hi';
 import AdminModal from './AdminModal';

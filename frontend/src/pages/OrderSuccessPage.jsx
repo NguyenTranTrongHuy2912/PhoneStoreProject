@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { HiOutlineCheckCircle } from 'react-icons/hi';
 import { useFetch } from '@/hooks/useFetch';

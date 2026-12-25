@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiOutlineStar } from 'react-icons/hi';
 import { formatDate } from '@/lib/formatters';
 

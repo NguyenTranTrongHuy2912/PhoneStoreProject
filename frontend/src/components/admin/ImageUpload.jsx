@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { HiOutlinePhotograph, HiX, HiOutlineCloudUpload } from 'react-icons/hi';
 import { formatFileSize } from '@/lib/formatters';
 

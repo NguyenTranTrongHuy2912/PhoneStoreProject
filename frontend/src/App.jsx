@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import { Suspense, lazy } from 'react';
 import './App.css';
 import { Routes, Route, Outlet } from 'react-router-dom';
 import Navbar from './components/common/Navbar';

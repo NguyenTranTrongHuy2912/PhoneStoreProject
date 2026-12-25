@@ -1,4 +1,3 @@
-import React from 'react';
 import { formatPrice } from '@/lib/formatters';
 
 function OrderSummary({ items, subtotal, onCheckout, buttonLabel = 'Thanh toan' }) {

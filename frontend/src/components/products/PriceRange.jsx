@@ -1,4 +1,3 @@
-import React from 'react';
 
 function PriceRange({ minPrice, maxPrice, onChange, onApply }) {
   return (

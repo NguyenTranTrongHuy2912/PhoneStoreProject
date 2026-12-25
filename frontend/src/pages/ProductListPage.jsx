@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { HiOutlineSearch, HiOutlineAdjustments, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
 import ProductGrid from '@/components/products/ProductGrid';

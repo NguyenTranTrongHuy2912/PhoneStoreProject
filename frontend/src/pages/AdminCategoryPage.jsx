@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { HiOutlinePencilAlt, HiOutlineTrash, HiOutlinePlus, HiX } from 'react-icons/hi';
 import { useFetch, useMutate } from '@/hooks/useFetch';
 import { categoryService } from '@/services/categoryService';

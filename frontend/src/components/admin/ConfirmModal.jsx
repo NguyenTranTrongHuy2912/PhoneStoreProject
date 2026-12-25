@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiExclamation } from 'react-icons/hi';
 import AdminModal from './AdminModal';
 

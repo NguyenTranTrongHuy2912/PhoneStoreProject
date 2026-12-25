@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { HiOutlineShoppingCart, HiOutlineStar, HiArrowRight, HiOutlinePhone, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh } from 'react-icons/hi';
 import { useFetch } from '@/hooks/useFetch';

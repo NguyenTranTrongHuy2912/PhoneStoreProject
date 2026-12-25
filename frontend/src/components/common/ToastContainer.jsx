@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiOutlineCheckCircle, HiOutlineExclamation, HiOutlineInformationCircle, HiOutlineXCircle } from 'react-icons/hi';
 import { useNotificationStore } from '@/store/notificationStore';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 
 /**
  * StatsCard — KPI metric card with icon, value, label and optional trend

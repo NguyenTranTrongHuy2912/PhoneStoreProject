@@ -1,4 +1,3 @@
-import React from 'react';
 
 function BrandFilter({ brands, activeBrand, onChange }) {
   if (!brands || brands.length === 0) {

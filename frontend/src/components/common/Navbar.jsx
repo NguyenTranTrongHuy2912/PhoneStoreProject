@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { HiOutlineSearch, HiOutlineHeart, HiOutlineShoppingCart, HiOutlineSparkles, HiOutlineUser, HiOutlineLogout } from 'react-icons/hi';
 import { useAuthStore } from '@/store/authStore';
