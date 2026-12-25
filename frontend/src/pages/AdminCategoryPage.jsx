@@ -22,6 +22,10 @@ function AdminCategoryPage() {
     [categories, editingId]
   );
 
+  const cancelEdit = () => {
+    setEditingId(''); setName(''); setSlug(''); setParentId('');
+  };
+
   const createMutation = useMutate(
     (payload) => categoryService.create(payload),
     [['admin-categories']],
@@ -72,10 +76,6 @@ function AdminCategoryPage() {
     setName(cat.name || '');
     setSlug(cat.slug || '');
     setParentId(cat.parent_id?._id || '');
-  };
-
-  const cancelEdit = () => {
-    setEditingId(''); setName(''); setSlug(''); setParentId('');
   };
 
   const isBusy = createMutation.isPending || updateMutation.isPending;
