@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { checkoutSchema } from '@/lib/zod-schemas';
@@ -11,7 +10,6 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 	const {
 		register,
 		handleSubmit,
-		getValues,
 		setValue,
 		watch,
 		formState: { errors },
