@@ -22,7 +22,7 @@ const STATUS_OPTIONS = [
 function AdminOrderPage() {
   const { addNotification } = useNotificationStore();
   const { data, isLoading, isError } = useFetch(['admin-orders'], () => orderService.getAll());
-  const orders = data?.data || [];
+  const orders = useMemo(() => data?.data ?? [], [data]);
 
   const [search, setSearch]         = useState('');
   const [statusFilter, setStatus]   = useState('');

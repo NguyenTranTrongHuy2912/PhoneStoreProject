@@ -292,7 +292,7 @@ function HomePage() {
     { staleTime: 1000 * 60 * 5 }
   );
 
-  const products = data?.data || [];
+  const products = useMemo(() => data?.data ?? [], [data]);
 
   // Lấy sản phẩm nổi bật (6 sản phẩm đầu tiên)
   const featuredProducts = useMemo(() => products.slice(0, 6), [products]);
