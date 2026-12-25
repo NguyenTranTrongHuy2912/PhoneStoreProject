@@ -4,7 +4,6 @@ import {
   HiOutlineTruck,
   HiOutlineRefresh,
   HiOutlineSupport,
-  HiOutlineGlobeAlt
 } from 'react-icons/hi';
 import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
 

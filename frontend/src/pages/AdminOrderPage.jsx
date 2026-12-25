@@ -3,7 +3,7 @@ import { HiOutlineSearch, HiChevronDown, HiChevronUp } from 'react-icons/hi';
 import { useFetch, useMutate, useDebounce } from '@/hooks/useFetch';
 import { orderService } from '@/services/orderService';
 import { useNotificationStore } from '@/store/notificationStore';
-import { formatDate, formatDateTime, formatPrice } from '@/lib/formatters';
+import { formatDateTime, formatPrice } from '@/lib/formatters';
 import { ORDER_STATUS } from '@/lib/constants';
 import AdminLayout from '@/components/admin/AdminLayout';
 import StatusBadge from '@/components/admin/StatusBadge';
