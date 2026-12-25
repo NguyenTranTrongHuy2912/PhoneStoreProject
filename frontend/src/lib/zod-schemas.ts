@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from './validators';
 
 /**
  * ✅ Zod Validation Schemas
@@ -12,10 +13,13 @@ export const loginSchema = z.object({
 });
 
 export const registerSchema = z.object({
-  fullname: z.string().min(3, 'Tên phải ít nhất 3 ký tự').trim(),
+  fullname: z.string().trim().min(3, 'Tên phải ít nhất 3 ký tự').max(100, 'Tên tối đa 100 ký tự'),
   email: z.string().email('Email không hợp lệ').toLowerCase(),
-  password: z.string().min(6, 'Mật khẩu phải ít nhất 6 ký tự'),
-  confirmPassword: z.string().min(6, 'Xác nhận mật khẩu phải ít nhất 6 ký tự'),
+  password: z
+    .string()
+    .min(PASSWORD_MIN_LENGTH, `Mật khẩu phải từ ${PASSWORD_MIN_LENGTH} ký tự trở lên`)
+    .max(PASSWORD_MAX_LENGTH, `Mật khẩu tối đa ${PASSWORD_MAX_LENGTH} ký tự`),
+  confirmPassword: z.string().min(1, 'Vui lòng xác nhận mật khẩu'),
   phone: z.string().regex(/^\d{10}$/, 'Số điện thoại phải 10 chữ số'),
 }).refine((data) => data.password === data.confirmPassword, {
   message: 'Mật khẩu không trùng khớp',

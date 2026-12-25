@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, KeyRound, ArrowRight, Loader } from 'lucide-react';
 import { useNotificationStore } from '@/store/notificationStore';
 import { authService } from '@/services/authService';
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from '@/lib/validators';
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
@@ -49,14 +50,22 @@ const ForgotPasswordPage = () => {
       return;
     }
 
-    if (newPassword.length < 6) {
-      addNotification({ type: 'error', message: 'Mật khẩu phải có ít nhất 6 ký tự' });
+    if (!/^\d{6}$/.test(otp.trim())) {
+      addNotification({ type: 'error', message: 'Mã xác nhận gồm 6 chữ số' });
+      return;
+    }
+
+    if (newPassword.length < PASSWORD_MIN_LENGTH || newPassword.length > PASSWORD_MAX_LENGTH) {
+      addNotification({
+        type: 'error',
+        message: `Mật khẩu phải từ ${PASSWORD_MIN_LENGTH} đến ${PASSWORD_MAX_LENGTH} ký tự`,
+      });
       return;
     }
 
     try {
       setLoading(true);
-      const res = await authService.resetPassword({ email, otp, newPassword });
+      const res = await authService.resetPassword({ email, otp: otp.trim(), newPassword });
       addNotification({ type: 'success', message: res.message });
       navigate('/login');
     } catch (error) {
@@ -139,6 +148,9 @@ const ForgotPasswordPage = () => {
                     id="otp"
                     name="otp"
                     type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    autoComplete="one-time-code"
                     required
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
@@ -160,6 +172,7 @@ const ForgotPasswordPage = () => {
                     id="newPassword"
                     name="newPassword"
                     type="password"
+                    autoComplete="new-password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
@@ -167,6 +180,9 @@ const ForgotPasswordPage = () => {
                     placeholder="Nhập mật khẩu mới"
                   />
                 </div>
+                <p className="mt-1 text-xs text-neutral-500">
+                  Từ {PASSWORD_MIN_LENGTH} đến {PASSWORD_MAX_LENGTH} ký tự
+                </p>
               </div>
 
               <div>
@@ -203,6 +219,22 @@ const ForgotPasswordPage = () => {
                   )}
                 </button>
               </div>
+
+              <p className="text-center text-sm text-neutral-400">
+                Không nhận được mã hoặc nhập sai email?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStep(1);
+                    setOtp('');
+                    setNewPassword('');
+                    setConfirmPassword('');
+                  }}
+                  className="font-medium text-primary hover:text-primary/80 transition-colors"
+                >
+                  Gửi lại
+                </button>
+              </p>
             </form>
           )}
         </div>

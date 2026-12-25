@@ -19,13 +19,18 @@ export const isValidPhone = (phone: string): boolean => {
 };
 
 /**
- * Validate password strength
- * - Min 6 characters
- * - At least 1 uppercase letter (optional for now)
- * - At least 1 number (optional for now)
+ * Quy tắc mật khẩu (phải khớp với backend: middleware/validation.js)
+ * - Tối thiểu 8 ký tự
+ * - Tối đa 72 ký tự (bcrypt chỉ dùng 72 byte đầu)
+ */
+export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MAX_LENGTH = 72;
+
+/**
+ * Validate password
  */
 export const isValidPassword = (password: string): boolean => {
-  return password.length >= 6;
+  return password.length >= PASSWORD_MIN_LENGTH && password.length <= PASSWORD_MAX_LENGTH;
 };
 
 /**

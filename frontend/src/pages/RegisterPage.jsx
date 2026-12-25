@@ -134,7 +134,11 @@ function RegisterPage() {
                 {showPassword ? <HiOutlineEyeOff size={20} /> : <HiOutlineEye size={20} />}
               </button>
             </div>
-            {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
+            {errors.password ? (
+              <p className="text-sm text-red-500">{errors.password.message}</p>
+            ) : (
+              <p className="text-xs text-gray-400">Từ 8 đến 72 ký tự</p>
+            )}
           </div>
 
           <div className="space-y-1.5">
