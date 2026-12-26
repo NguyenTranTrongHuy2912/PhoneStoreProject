@@ -25,8 +25,8 @@ function AdminProductPage() {
   const { data, isLoading, isError } = useFetch(['admin-products'], () => productService.getAll());
   const { data: catData } = useFetch(['admin-categories'], () => categoryService.getAll());
 
-  const products   = data?.data   || [];
-  const categories = catData?.data || [];
+  const products = useMemo(() => data?.data ?? [], [data]);
+  const categories = useMemo(() => catData?.data || [], [catData]);
 
   // ── Local state ───────────────────────────────────────────
   const [search, setSearch]       = useState('');

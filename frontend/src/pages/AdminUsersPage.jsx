@@ -17,7 +17,7 @@ function AdminUsersPage() {
   const { user: currentUser } = useAuthStore();
 
   const { data, isLoading, isError } = useFetch(['admin-users'], () => userService.getAllUsers());
-  const users = data?.data || [];
+  const users = useMemo(() => data?.data ?? [], [data]);
 
   const [search, setSearch]         = useState('');
   const [roleFilter, setRole]       = useState('');
