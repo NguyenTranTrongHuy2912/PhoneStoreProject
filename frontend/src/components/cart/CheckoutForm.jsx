@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { checkoutSchema } from '@/lib/zod-schemas';
 import { PAYMENT_METHOD_LABELS, PAYMENT_METHODS } from '@/lib/constants';
@@ -11,8 +11,8 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 		register,
 		handleSubmit,
 		setValue,
-		watch,
-		formState: { errors },
+		control,
+		formState: { errors, isSubmitting: isFormSubmitting },
 	} = useForm({
 		resolver: zodResolver(checkoutSchema),
 		defaultValues: {
@@ -27,15 +27,17 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 		},
 	});
 
-	const selectedMethod = watch('paymentMethod');
+	const selectedMethod = useWatch({ control, name: 'paymentMethod' });
+
+	// Đang gửi form (kể cả lúc chờ tạo URL VNPay) thì khóa nút, tránh bấm đúp tạo đơn trùng
+	const isBusy = isSubmitting || isFormSubmitting;
 
 	// Xử lý khi click nút VNPay — validate form rồi gọi onVnpaySubmit
 	const handleVnpayClick = async () => {
 		// Tạm set paymentMethod = vnpay để pass validate
 		setValue('paymentMethod', PAYMENT_METHODS.VNPAY);
-		handleSubmit((data) => {
-			onVnpaySubmit(data);
-		})();
+		// Trả về promise để react-hook-form biết khi nào xử lý xong (isFormSubmitting)
+		await handleSubmit((data) => onVnpaySubmit(data))();
 	};
 
 	return (
@@ -172,10 +174,10 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 				{selectedMethod !== PAYMENT_METHODS.VNPAY && (
 					<button
 						type="submit"
-						disabled={isSubmitting}
+						disabled={isBusy}
 						className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-full transition-colors disabled:opacity-60"
 					>
-						{isSubmitting ? 'Đang xử lý...' : 'Đặt hàng'}
+						{isBusy ? 'Đang xử lý...' : 'Đặt hàng'}
 					</button>
 				)}
 
@@ -184,13 +186,13 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 					<button
 						type="button"
 						onClick={handleVnpayClick}
-						disabled={isSubmitting}
+						disabled={isBusy}
 						className="w-full flex items-center justify-center gap-3 bg-[#0066cc] hover:bg-[#0055aa] text-white font-bold py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl disabled:opacity-60 active:scale-[0.98]"
 					>
 						<div className="w-7 h-5 bg-white rounded flex items-center justify-center">
 							<span className="text-[#0066cc] text-[8px] font-black leading-none">VN<br/>PAY</span>
 						</div>
-						{isSubmitting ? 'Đang chuyển hướng...' : 'Thanh toán qua VNPay'}
+						{isBusy ? 'Đang chuyển hướng...' : 'Thanh toán qua VNPay'}
 					</button>
 				)}
 			</div>
