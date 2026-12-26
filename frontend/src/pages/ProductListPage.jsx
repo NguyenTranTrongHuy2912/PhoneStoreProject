@@ -82,18 +82,24 @@ function ProductListPage() {
       next.delete('page');
       setSearchParams(next);
     }
+    // Chủ ý chỉ chạy khi từ khóa (đã debounce) đổi, không chạy theo searchParams
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
-  useEffect(() => {
+  // Khi URL đổi (bấm link, nút Back...) thì đồng bộ lại các ô nhập từ URL.
+  // Điều chỉnh state ngay trong lúc render thay vì dùng useEffect.
+  const [prevSearchParams, setPrevSearchParams] = useState(searchParams);
+  if (prevSearchParams !== searchParams) {
+    setPrevSearchParams(searchParams);
     const currentSearch = searchParams.get('search') || '';
     if (currentSearch !== searchInput) {
       setSearchInput(currentSearch);
     }
     setMinPriceInput(searchParams.get('minPrice') || '');
     setMaxPriceInput(searchParams.get('maxPrice') || '');
-  }, [searchParams]);
+  }
 
-  const products = data?.data || [];
+  const products = useMemo(() => data?.data ?? [], [data]);
 
   const brands = useMemo(() => {
     const unique = new Set();
@@ -202,7 +208,7 @@ function ProductListPage() {
             return a.name.localeCompare(b.name);
         }
       });
-  }, [products, brandParam, categoryParam, ratingParam, sortParam, minParam, maxParam]);
+  }, [products, brandParam, categoryParam, dealsParam, ratingParam, sortParam, minParam, maxParam]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const currentPage = Math.min(pageParam, totalPages);

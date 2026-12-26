@@ -7,7 +7,26 @@ import { useFetch } from '@/hooks/useFetch';
 import { categoryService } from '@/services/categoryService';
 import { uploadService } from '@/services/uploadService';
 
-const defaultVariant = () => ({ color: '', storage: '', price: '', stock: '' });
+const defaultVariant = () => ({ color: '', storage: '', price: '', stock: '', sku: '' });
+
+// Tạo sku dạng "IPHONE-15-PRO-MAX-DEN-256GB" (không dấu, viết hoa)
+const toSlug = (s) =>
+  String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const makeSku = (name, color, storage, usedSkus) => {
+  const base = [toSlug(name), toSlug(color), toSlug(storage)].filter(Boolean).join('-') || 'SKU';
+  let sku = base;
+  let n = 2;
+  while (usedSkus.has(sku)) sku = `${base}-${n++}`;
+  usedSkus.add(sku);
+  return sku;
+};
 
 /**
  * ProductFormModal — full product create/edit form
@@ -15,7 +34,16 @@ const defaultVariant = () => ({ color: '', storage: '', price: '', stock: '' });
  */
 function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading = false }) {
   const isEdit = !!product;
-  const [images, setImages] = useState([]);
+  const [images, setImages] = useState(() => product?.images || []);
+
+  // Mở form (hoặc đổi sản phẩm đang sửa) thì nạp lại danh sách ảnh.
+  // Điều chỉnh state ngay trong lúc render thay vì dùng useEffect.
+  const formKey = isOpen ? (product?._id ?? 'new') : null;
+  const [prevFormKey, setPrevFormKey] = useState(formKey);
+  if (formKey !== prevFormKey) {
+    setPrevFormKey(formKey);
+    setImages(product?.images || []);
+  }
   const [uploading, setUploading] = useState(false);
 
   const { data: catData } = useFetch(['admin-categories'], () => categoryService.getAll());
@@ -58,10 +86,10 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
                   storage: v.storage || '',
                   price: v.price ?? '',
                   stock: v.stock ?? '',
+                  sku: v.sku || '', // giữ nguyên sku để giỏ hàng/đơn hàng nhận ra phiên bản
                 }))
               : [defaultVariant()],
         });
-        setImages(product.images || []);
       } else {
         reset({
           name: '',
@@ -70,7 +98,6 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
           description: '',
           variants: [defaultVariant()],
         });
-        setImages([]);
       }
     }
   }, [isOpen, product, reset]);
@@ -95,19 +122,22 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
   }, []);
 
   const onFormSubmit = (data) => {
+    const validVariants = data.variants.filter((v) => v.price !== '' && v.price !== null);
+    // Phiên bản đã có sku thì giữ nguyên; phiên bản mới thì tự tạo sku không trùng
+    const usedSkus = new Set(validVariants.map((v) => (v.sku || '').trim()).filter(Boolean));
+
     const payload = {
       name: data.name.trim(),
       brand: data.brand.trim(),
       category: data.category || undefined,
       description: data.description.trim(),
-      variants: data.variants
-        .filter((v) => v.price !== '' && v.price !== null)
-        .map((v) => ({
-          color: v.color.trim(),
-          storage: v.storage.trim(),
-          price: parseFloat(v.price) || 0,
-          stock: parseInt(v.stock) || 0,
-        })),
+      variants: validVariants.map((v) => ({
+        color: v.color.trim(),
+        storage: v.storage.trim(),
+        price: parseFloat(v.price) || 0,
+        stock: parseInt(v.stock) || 0,
+        sku: (v.sku || '').trim() || makeSku(data.name, v.color, v.storage, usedSkus),
+      })),
       images,
     };
     onSubmit(payload);
@@ -196,6 +226,7 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
 
             {fields.map((field, index) => (
               <div key={field.id} className="grid grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2 items-center">
+                <input type="hidden" {...register(`variants.${index}.sku`)} />
                 <input
                   {...register(`variants.${index}.color`)}
                   placeholder="Đen"

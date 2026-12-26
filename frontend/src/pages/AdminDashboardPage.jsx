@@ -63,9 +63,9 @@ function AdminDashboardPage() {
     () => userService.getAllUsers()
   );
 
-  const products = productData?.data || [];
-  const orders   = orderData?.data   || [];
-  const users    = userData?.data    || [];
+  const products = useMemo(() => productData?.data ?? [], [productData]);
+  const orders   = useMemo(() => orderData?.data   ?? [], [orderData]);
+  const users    = useMemo(() => userData?.data    ?? [], [userData]);
 
   // ── KPI calculations ─────────────────────────────────────
   const totalRevenue = useMemo(

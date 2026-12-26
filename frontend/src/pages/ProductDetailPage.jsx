@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { HiOutlineStar, HiOutlineShoppingCart, HiStar, HiOutlineChevronLeft } from 'react-icons/hi';
 import { useFetch, useMutate } from '@/hooks/useFetch';
@@ -62,10 +62,15 @@ function ProductDetailPage() {
     }
   );
 
-  useEffect(() => {
-    if (product?.images?.length) setSelectedImageIndex(0);
-    if (product?.variants?.length) setSelectedVariantIndex(0);
-  }, [product?.images?.length, product?.variants?.length]);
+  // Đổi sản phẩm (hoặc dữ liệu ảnh/phiên bản đổi) thì chọn lại ảnh và phiên bản đầu tiên.
+  // Điều chỉnh state ngay trong lúc render thay vì dùng useEffect.
+  const resetKey = `${id}:${product?.images?.length ?? 0}:${product?.variants?.length ?? 0}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (prevResetKey !== resetKey) {
+    setPrevResetKey(resetKey);
+    setSelectedImageIndex(0);
+    setSelectedVariantIndex(0);
+  }
 
   const selectedVariant = product?.variants?.[selectedVariantIndex] || null;
   const displayPrice = selectedVariant?.price || getDisplayPrice(product);
