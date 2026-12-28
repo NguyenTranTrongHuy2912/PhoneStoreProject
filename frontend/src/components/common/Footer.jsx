@@ -54,9 +54,9 @@ function Footer() {
             PhoneStore tự hào là đơn vị bán lẻ thiết bị công nghệ hàng đầu, mang đến trải nghiệm mua sắm thông minh và an tâm nhất cho người tiêu dùng Việt Nam.
           </p>
           <div className="flex gap-4 text-2xl text-gray-400">
-            <FaFacebook className="hover:text-blue-600 cursor-pointer transition-colors" />
-            <FaInstagram className="hover:text-pink-500 cursor-pointer transition-colors" />
-            <FaYoutube className="hover:text-red-600 cursor-pointer transition-colors" />
+            <FaFacebook aria-hidden="true" />
+            <FaInstagram aria-hidden="true" />
+            <FaYoutube aria-hidden="true" />
           </div>
         </div>
 
@@ -64,11 +64,11 @@ function Footer() {
         <div>
           <h4 className="font-bold text-gray-800 mb-6 uppercase tracking-wider text-sm">Danh mục</h4>
           <ul className="space-y-4 text-gray-500 text-sm">
-            <li className="hover:text-blue-600 cursor-pointer">Điện thoại iPhone</li>
-            <li className="hover:text-blue-600 cursor-pointer">Điện thoại Samsung</li>
-            <li className="hover:text-blue-600 cursor-pointer">Laptop & Tablet</li>
-            <li className="hover:text-blue-600 cursor-pointer">Phụ kiện chính hãng</li>
-            <li className="hover:text-blue-600 cursor-pointer">Máy cũ giá rẻ</li>
+            <li><Link to="/products?brand=Apple" className="hover:text-blue-600">Điện thoại iPhone</Link></li>
+            <li><Link to="/products?brand=Samsung" className="hover:text-blue-600">Điện thoại Samsung</Link></li>
+            <li>Laptop & Tablet</li>
+            <li><Link to="/products?category=accessories" className="hover:text-blue-600">Phụ kiện chính hãng</Link></li>
+            <li>Máy cũ giá rẻ</li>
           </ul>
         </div>
 
@@ -76,10 +76,10 @@ function Footer() {
         <div>
           <h4 className="font-bold text-gray-800 mb-6 uppercase tracking-wider text-sm">Chính sách</h4>
           <ul className="space-y-4 text-gray-500 text-sm">
-            <li className="hover:text-blue-600 cursor-pointer">Chính sách bảo mật</li>
-            <li className="hover:text-blue-600 cursor-pointer">Điều khoản dịch vụ</li>
-            <li className="hover:text-blue-600 cursor-pointer">Thông tin giao hàng</li>
-            <li className="hover:text-blue-600 cursor-pointer">Chính sách đổi trả</li>
+            <li>Chính sách bảo mật</li>
+            <li>Điều khoản dịch vụ</li>
+            <li>Thông tin giao hàng</li>
+            <li>Chính sách đổi trả</li>
           </ul>
         </div>
 
@@ -90,6 +90,10 @@ function Footer() {
           <div className="flex shadow-sm">
             <input
               type="email"
+              name="email"
+              aria-label="Email nhận tin"
+              autoComplete="email"
+              spellCheck={false}
               placeholder="Email của bạn"
               className="flex-1 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm"
             />
@@ -105,9 +109,9 @@ function Footer() {
         <div className="max-w-[1440px] mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-gray-500">
           <p>© {new Date().getFullYear()} PhoneStore. All rights reserved.</p>
           <div className="flex gap-8">
-            <span className="hover:text-blue-600 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-blue-600 cursor-pointer">Terms of Service</span>
-            <span className="hover:text-blue-600 cursor-pointer">Contact Us</span>
+            <span>Privacy Policy</span>
+            <span>Terms of Service</span>
+            <span>Contact Us</span>
           </div>
         </div>
       </div>
