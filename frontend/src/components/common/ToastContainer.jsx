@@ -19,7 +19,7 @@ function ToastContainer() {
   const { notifications, removeNotification } = useNotificationStore();
 
   return (
-    <div className="fixed top-6 right-6 z-[999] flex flex-col gap-3">
+    <div aria-live="polite" className="fixed top-6 right-6 z-[999] flex flex-col gap-3">
       {notifications.map((notification) => {
         const Icon = iconMap[notification.type] || HiOutlineInformationCircle;
         const color = colorMap[notification.type] || colorMap.info;
@@ -29,16 +29,17 @@ function ToastContainer() {
             className={`min-w-[260px] max-w-[340px] border rounded-xl px-4 py-3 shadow-lg ${color}`}
           >
             <div className="flex items-start gap-3">
-              <Icon className="text-xl" />
+              <Icon aria-hidden="true" className="text-xl" />
               <div className="flex-1 text-sm font-semibold">
                 {notification.message}
               </div>
               <button
                 type="button"
+                aria-label="Đóng thông báo"
                 onClick={() => removeNotification(notification.id)}
                 className="text-xs text-gray-400 hover:text-gray-600"
               >
-                x
+                ×
               </button>
             </div>
           </div>
