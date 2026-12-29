@@ -67,10 +67,10 @@ function RegisterPage() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Tên đầy đủ</label>
+            <label htmlFor="register-1" className="text-sm font-semibold text-gray-700">Tên đầy đủ</label>
             <div className="relative group">
               <HiOutlineUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="register-1"
                 {...register('fullname')}
                 type="text"
                 placeholder="Nguyen Van A"
@@ -83,10 +83,10 @@ function RegisterPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Email</label>
+            <label htmlFor="register-2" className="text-sm font-semibold text-gray-700">Email</label>
             <div className="relative group">
               <HiOutlineMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="register-2"
                 {...register('email')}
                 type="email"
                 placeholder="example@email.com"
@@ -99,10 +99,10 @@ function RegisterPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Số điện thoại</label>
+            <label htmlFor="register-3" className="text-sm font-semibold text-gray-700">Số điện thoại</label>
             <div className="relative group">
               <HiOutlinePhone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="register-3"
                 {...register('phone')}
                 type="tel"
                 placeholder="0386123456"
@@ -115,10 +115,10 @@ function RegisterPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Mật khẩu</label>
+            <label htmlFor="register-4" className="text-sm font-semibold text-gray-700">Mật khẩu</label>
             <div className="relative group">
               <HiOutlineLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="register-4"
                 {...register('password')}
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
@@ -126,7 +126,7 @@ function RegisterPage() {
                   errors.password ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
-              <button
+              <button aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
@@ -142,10 +142,10 @@ function RegisterPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Xác nhận mật khẩu</label>
+            <label htmlFor="register-5" className="text-sm font-semibold text-gray-700">Xác nhận mật khẩu</label>
             <div className="relative group">
               <HiOutlineLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="register-5"
                 {...register('confirmPassword')}
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="••••••••"
@@ -153,7 +153,7 @@ function RegisterPage() {
                   errors.confirmPassword ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
-              <button
+              <button aria-label={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'}
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"

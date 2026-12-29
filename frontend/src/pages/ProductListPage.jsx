@@ -290,16 +290,16 @@ function ProductListPage() {
             <HiOutlineAdjustments className="text-blue-500" />
             {pageHeading}
           </div>
-          <div className="flex flex-1 max-w-xl items-center gap-3 bg-gray-50 border border-gray-200 rounded-full px-4 py-2">
+          <div className="flex flex-1 max-w-xl items-center gap-3 bg-gray-50 border border-gray-200 rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-blue-400">
             <HiOutlineSearch className="text-gray-400" />
-            <input
+            <input aria-label="Tìm theo tên sản phẩm"
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
               placeholder="Tìm kiếm theo tên sản phẩm"
               className="flex-1 bg-transparent focus:outline-none text-sm"
             />
           </div>
-          <select
+          <select aria-label="Sắp xếp"
             value={sortParam}
             onChange={(event) => updateParam('sort', event.target.value)}
             className="border border-gray-200 rounded-full px-4 py-2 text-sm font-semibold text-gray-600"
@@ -366,7 +366,7 @@ function ProductListPage() {
 
             <div className="space-y-3">
               <h4 className="text-sm font-bold text-gray-900">Đánh giá</h4>
-              <select
+              <select aria-label="Lọc theo đánh giá"
                 value={ratingParam}
                 onChange={(event) => updateParam('rating', event.target.value)}
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"
@@ -400,7 +400,7 @@ function ProductListPage() {
 
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-3">
-                <button
+                <button aria-label="Trang trước"
                   type="button"
                   onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                   className="p-2 rounded-full border border-gray-200 hover:border-blue-400"
@@ -423,7 +423,7 @@ function ProductListPage() {
                     </button>
                   );
                 })}
-                <button
+                <button aria-label="Trang sau"
                   type="button"
                   onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                   className="p-2 rounded-full border border-gray-200 hover:border-blue-400"

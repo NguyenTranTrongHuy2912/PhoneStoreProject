@@ -409,7 +409,7 @@ function ProductDetailPage() {
                   <span className="text-sm text-gray-600">Điểm đánh giá:</span>
                   <div className="flex gap-1">
                     {[1,2,3,4,5].map((star) => (
-                      <button
+                      <button aria-label={`Chấm ${star} sao`}
                         key={star}
                         type="button"
                         onClick={() => setRating(star)}
@@ -424,7 +424,7 @@ function ProductDetailPage() {
                   <span className="text-sm text-gray-500 ml-1">{rating}/5</span>
                 </div>
 
-                <textarea
+                <textarea aria-label="Nội dung đánh giá"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   rows={4}

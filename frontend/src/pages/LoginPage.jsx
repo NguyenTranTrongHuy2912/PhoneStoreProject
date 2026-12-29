@@ -60,10 +60,10 @@ function LoginPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Email</label>
+            <label htmlFor="login-1" className="text-sm font-semibold text-gray-700">Email</label>
             <div className="relative group">
               <HiOutlineMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="login-1"
                 {...register('email')}
                 type="email"
                 placeholder="example@email.com"
@@ -77,10 +77,10 @@ function LoginPage() {
 
           {/* Mật khẩu */}
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Mật khẩu</label>
+            <label htmlFor="login-2" className="text-sm font-semibold text-gray-700">Mật khẩu</label>
             <div className="relative group">
               <HiOutlineLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl group-focus-within:text-blue-500 transition-colors" />
-              <input
+              <input id="login-2"
                 {...register('password')}
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
@@ -88,7 +88,7 @@ function LoginPage() {
                   errors.password ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
-              <button
+              <button aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
@@ -128,10 +128,10 @@ function LoginPage() {
 
         {/* Social Login */}
         <div className="grid grid-cols-2 gap-4">
-          <button type="button" className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all font-semibold text-gray-700">
+          <button type="button" disabled title="Tính năng sắp có" className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl font-semibold text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
             <FcGoogle size={20} /> Google
           </button>
-          <button type="button" className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all font-semibold text-gray-700">
+          <button type="button" disabled title="Tính năng sắp có" className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl font-semibold text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
             <FaPhoneAlt size={20} className="text-black" /> Số điện thoại
           </button>
         </div>
@@ -147,13 +147,9 @@ function LoginPage() {
         {/* Điều khoản */}
         <p className="text-center text-[11px] text-gray-400 leading-relaxed px-4">
           Bằng cách đăng nhập, bạn đồng ý với{' '}
-          <Link to="#" className="underline hover:text-gray-600">
-            Điều khoản dịch vụ
-          </Link>{' '}
+          <span>Điều khoản dịch vụ</span>{' '}
           và{' '}
-          <Link to="#" className="underline hover:text-gray-600">
-            Chính sách bảo mật
-          </Link>{' '}
+          <span>Chính sách bảo mật</span>{' '}
           của chúng tôi.
         </p>
       </div>
