@@ -127,7 +127,7 @@ function AdminProductPage() {
           {/* Search */}
           <div className="relative flex-1 min-w-[200px]">
             <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-base" />
-            <input
+            <input aria-label="Tìm sản phẩm"
               value={search}
               onChange={(e) => { setSearch(e.target.value); handleFilterChange(); }}
               placeholder="Tìm kiếm sản phẩm..."
@@ -136,7 +136,7 @@ function AdminProductPage() {
           </div>
 
           {/* Brand filter */}
-          <select
+          <select aria-label="Lọc theo danh mục"
             value={brandFilter}
             onChange={(e) => { setBrand(e.target.value); handleFilterChange(); }}
             className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300 min-w-[140px]"
@@ -146,7 +146,7 @@ function AdminProductPage() {
           </select>
 
           {/* Category filter */}
-          <select
+          <select aria-label="Lọc theo thương hiệu"
             value={catFilter}
             onChange={(e) => { setCat(e.target.value); handleFilterChange(); }}
             className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300 min-w-[140px]"

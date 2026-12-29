@@ -105,10 +105,10 @@ function AdminCategoryPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-gray-700">
+              <label htmlFor="category-1" className="text-sm font-semibold text-gray-700">
                 Tên danh mục <span className="text-red-500">*</span>
               </label>
-              <input
+              <input id="category-1"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Điện thoại"
@@ -117,10 +117,10 @@ function AdminCategoryPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-gray-700">
+              <label htmlFor="category-2" className="text-sm font-semibold text-gray-700">
                 Slug <span className="text-gray-400 font-normal">(tự động nếu bỏ trống)</span>
               </label>
-              <input
+              <input id="category-2"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="dien-thoai"
@@ -129,8 +129,8 @@ function AdminCategoryPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-gray-700">Danh mục cha</label>
-              <select
+              <label htmlFor="category-3" className="text-sm font-semibold text-gray-700">Danh mục cha</label>
+              <select id="category-3"
                 value={parentId}
                 onChange={(e) => setParentId(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400"

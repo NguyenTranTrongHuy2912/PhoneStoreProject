@@ -69,14 +69,14 @@ function AdminOrderPage() {
         <div className="flex flex-wrap gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-base" />
-            <input
+            <input aria-label="Tìm đơn hàng"
               value={search}
               onChange={(e) => { setSearch(e.target.value); handleFilterChange(); }}
               placeholder="Tìm theo mã đơn, tên khách hàng..."
               className="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
             />
           </div>
-          <select
+          <select aria-label="Lọc theo trạng thái"
             value={statusFilter}
             onChange={(e) => { setStatus(e.target.value); handleFilterChange(); }}
             className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300 min-w-[170px]"
@@ -157,7 +157,7 @@ function AdminOrderPage() {
                         <StatusBadge status={order.status} />
                       </td>
                       <td className="px-6 py-3.5">
-                        <select
+                        <select aria-label="Trạng thái đơn hàng"
                           value={order.status}
                           onChange={(e) =>
                             updateMutation.mutate({ orderId: order._id, status: e.target.value })

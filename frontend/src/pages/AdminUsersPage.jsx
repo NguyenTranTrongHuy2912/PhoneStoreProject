@@ -72,14 +72,14 @@ function AdminUsersPage() {
         <div className="flex flex-wrap gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-base" />
-            <input
+            <input aria-label="Tìm người dùng"
               value={search}
               onChange={(e) => { setSearch(e.target.value); handleFilterChange(); }}
               placeholder="Tìm theo tên, email, số điện thoại..."
               className="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
             />
           </div>
-          <select
+          <select aria-label="Lọc theo vai trò"
             value={roleFilter}
             onChange={(e) => { setRole(e.target.value); handleFilterChange(); }}
             className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300"
@@ -149,7 +149,7 @@ function AdminUsersPage() {
                         {formatDate(user.createdAt)}
                       </td>
                       <td className="px-6 py-3.5">
-                        <select
+                        <select aria-label="Vai trò người dùng"
                           value={user.role}
                           onChange={(e) => roleMutation.mutate({ userId: user._id, role: e.target.value })}
                           disabled={isSelf}
