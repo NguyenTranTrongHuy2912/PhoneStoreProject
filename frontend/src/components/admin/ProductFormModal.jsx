@@ -154,10 +154,10 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
         {/* Basic info */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">
+            <label htmlFor="product-1" className="text-sm font-semibold text-gray-700">
               Tên sản phẩm <span className="text-red-500">*</span>
             </label>
-            <input
+            <input id="product-1"
               {...register('name', { required: 'Vui lòng nhập tên sản phẩm' })}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow"
               placeholder="iPhone 15 Pro Max"
@@ -166,10 +166,10 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">
+            <label htmlFor="product-2" className="text-sm font-semibold text-gray-700">
               Thương hiệu <span className="text-red-500">*</span>
             </label>
-            <input
+            <input id="product-2"
               {...register('brand', { required: 'Vui lòng nhập thương hiệu' })}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow"
               placeholder="Apple"
@@ -178,8 +178,8 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Danh mục</label>
-            <select
+            <label htmlFor="product-3" className="text-sm font-semibold text-gray-700">Danh mục</label>
+            <select id="product-3"
               {...register('category')}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white"
             >
@@ -191,8 +191,8 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
           </div>
 
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-sm font-semibold text-gray-700">Mô tả sản phẩm</label>
-            <textarea
+            <label htmlFor="product-4" className="text-sm font-semibold text-gray-700">Mô tả sản phẩm</label>
+            <textarea id="product-4"
               {...register('description')}
               rows={3}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none transition-shadow"
@@ -204,7 +204,7 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
         {/* Variants */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-gray-700">Phiên bản sản phẩm</label>
+            <span className="text-sm font-semibold text-gray-700">Phiên bản sản phẩm</span>
             <button
               type="button"
               onClick={() => append(defaultVariant())}
@@ -228,28 +228,32 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
               <div key={field.id} className="grid grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2 items-center">
                 <input type="hidden" {...register(`variants.${index}.sku`)} />
                 <input
+                  aria-label={`Màu sắc, phiên bản ${index + 1}`}
                   {...register(`variants.${index}.color`)}
                   placeholder="Đen"
                   className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
                 <input
+                  aria-label={`Dung lượng, phiên bản ${index + 1}`}
                   {...register(`variants.${index}.storage`)}
                   placeholder="256GB"
                   className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
                 <input
+                  aria-label={`Giá (VND), phiên bản ${index + 1}`}
                   {...register(`variants.${index}.price`, { required: index === 0 })}
                   type="number"
                   placeholder="29990000"
                   className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
                 <input
+                  aria-label={`Tồn kho, phiên bản ${index + 1}`}
                   {...register(`variants.${index}.stock`)}
                   type="number"
                   placeholder="10"
                   className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
-                <button
+                <button aria-label="Xóa phiên bản"
                   type="button"
                   onClick={() => fields.length > 1 && remove(index)}
                   disabled={fields.length === 1}
@@ -264,7 +268,7 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
 
         {/* Image upload */}
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-gray-700">Hình ảnh sản phẩm</label>
+          <span className="text-sm font-semibold text-gray-700">Hình ảnh sản phẩm</span>
           <ImageUpload
             images={images}
             onAdd={handleAddImages}

@@ -120,7 +120,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
             onClick={() => setSidebarOpen(false)}
           />
           <aside className="relative w-60 bg-gradient-to-b from-indigo-950 via-indigo-900 to-indigo-950 flex flex-col z-50">
-            <button
+            <button aria-label="Đóng menu"
               onClick={() => setSidebarOpen(false)}
               className="absolute top-4 right-4 text-indigo-300 hover:text-white p-1"
             >
@@ -136,7 +136,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
         {/* Top bar */}
         <header className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-20 shadow-sm">
           <div className="flex items-center gap-4">
-            <button
+            <button aria-label="Mở menu"
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden p-2 rounded-xl text-gray-500 hover:bg-gray-100"
             >

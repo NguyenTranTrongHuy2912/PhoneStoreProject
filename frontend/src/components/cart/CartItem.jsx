@@ -33,7 +33,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
 						</Link>
 						{brand && <p className="text-xs text-gray-500 uppercase">{brand}</p>}
 					</div>
-					<button
+					<button aria-label={`Xóa ${name} khỏi giỏ`}
 						type="button"
 						onClick={onRemove}
 						className="text-sm text-gray-400 hover:text-red-500 transition-colors"
@@ -49,7 +49,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
 
 					<div className="flex items-center gap-3">
 						<div className="flex items-center border border-gray-200 rounded-full">
-							<button
+							<button aria-label="Giảm số lượng"
 								type="button"
 								onClick={onDecrease}
 								className="px-3 py-2 text-gray-600"
@@ -57,7 +57,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
 								<HiOutlineMinusSm />
 							</button>
 							<span className="px-3 text-sm font-semibold">{item.quantity}</span>
-							<button
+							<button aria-label="Tăng số lượng"
 								type="button"
 								onClick={onIncrease}
 								className="px-3 py-2 text-gray-600"

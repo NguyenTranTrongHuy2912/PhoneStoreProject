@@ -48,8 +48,8 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div className="space-y-2">
-						<label className="text-sm font-semibold text-gray-700">Đường / số nhà</label>
-						<input
+						<label htmlFor="checkout-1" className="text-sm font-semibold text-gray-700">Đường / số nhà</label>
+						<input id="checkout-1"
 							{...register('shippingAddress.street')}
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
 							placeholder="123 Nguyễn Văn A"
@@ -60,8 +60,8 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 					</div>
 
 					<div className="space-y-2">
-						<label className="text-sm font-semibold text-gray-700">Thành phố</label>
-						<input
+						<label htmlFor="checkout-2" className="text-sm font-semibold text-gray-700">Thành phố</label>
+						<input id="checkout-2"
 							{...register('shippingAddress.city')}
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
 							placeholder="Hồ Chí Minh"
@@ -72,8 +72,8 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 					</div>
 
 					<div className="space-y-2">
-						<label className="text-sm font-semibold text-gray-700">Tỉnh / thành</label>
-						<input
+						<label htmlFor="checkout-3" className="text-sm font-semibold text-gray-700">Tỉnh / thành</label>
+						<input id="checkout-3"
 							{...register('shippingAddress.state')}
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
 							placeholder="Quận 1"
@@ -84,8 +84,8 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 					</div>
 
 					<div className="space-y-2">
-						<label className="text-sm font-semibold text-gray-700">Quốc gia</label>
-						<input
+						<label htmlFor="checkout-4" className="text-sm font-semibold text-gray-700">Quốc gia</label>
+						<input id="checkout-4"
 							{...register('shippingAddress.country')}
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
 							placeholder="Viet Nam"
