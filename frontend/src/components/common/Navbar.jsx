@@ -76,12 +76,12 @@ function Navbar() {
   return (
     <nav className="w-full border-b border-gray-200 bg-white sticky top-0 z-50">
       {/* Tầng 1: Main Header */}
-      <div className="max-w-[1440px] mx-auto px-10 py-4 flex items-center justify-between">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-10 py-4 flex items-center justify-between gap-3">
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-600 shrink-0">
-          <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
-          <span>PhoneStore</span>
+          <img src="/favicon.svg" alt="PhoneStore" className="w-8 h-8" />
+          <span className="hidden min-[440px]:inline">PhoneStore</span>
         </Link>
 
         {/* Thanh Tìm kiếm */}
@@ -106,9 +106,9 @@ function Navbar() {
         </div>
 
         {/* Action Icons & Auth */}
-        <div className="flex items-center gap-8 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-8 shrink-0">
           <div className="flex items-center gap-5 text-gray-600">
-            <HiOutlineHeart aria-hidden="true" className="text-2xl text-gray-300" />
+            <HiOutlineHeart aria-hidden="true" className="hidden sm:block text-2xl text-gray-300" />
             <Link
               to="/cart"
               aria-label={`Giỏ hàng, ${cartItems.length} sản phẩm`}
@@ -123,7 +123,7 @@ function Navbar() {
             </Link>
           </div>
           <div className="h-6 w-[1px] bg-gray-200 hidden sm:block"></div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {user ? (
               // Authenticated user menu
               <div className="relative">
@@ -185,13 +185,13 @@ function Navbar() {
               <>
                 <button
                   onClick={() => navigate('/login')}
-                  className="text-blue-500 text-sm font-semibold px-5 py-2.5 rounded-full border border-blue-500 hover:bg-blue-50 transition-colors active:scale-95"
+                  className="text-blue-500 text-sm font-semibold whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-full border border-blue-500 hover:bg-blue-50 transition-colors active:scale-95"
                 >
                   Đăng nhập
                 </button>
                 <button
                   onClick={() => navigate('/register')}
-                  className="bg-blue-500 text-white text-sm font-semibold px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition-all active:scale-95"
+                  className="bg-blue-500 text-white text-sm font-semibold whitespace-nowrap px-3 sm:px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition-all active:scale-95"
                 >
                   Đăng ký
                 </button>
@@ -220,8 +220,8 @@ function Navbar() {
 
       {/* Tầng 2: Navigation Links */}
       <div className="border-t border-gray-100 overflow-x-auto no-scrollbar">
-        <div className="max-w-[1440px] mx-auto px-10 flex items-center justify-between">
-          <div className="flex gap-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 flex items-center justify-between gap-5">
+          <div className="flex gap-5 sm:gap-12">
             {navItems.map((item) => {
               const isActive = isNavItemActive(item);
               return (
@@ -229,7 +229,7 @@ function Navbar() {
                   key={item.path}
                   to={item.path}
                   className={`
-                    text-base font-bold py-5 transition-all relative flex items-center
+                    text-base font-bold whitespace-nowrap py-4 sm:py-5 transition-colors relative flex items-center
                     ${isActive
                       ? 'text-blue-600 after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-600'
                       : 'text-gray-500 hover:text-blue-500'}
@@ -245,7 +245,7 @@ function Navbar() {
             type="button"
             aria-expanded={isChatOpen} 
             onClick={() => setIsChatOpen(!isChatOpen)}
-            className="flex items-center gap-2 text-gray-700 font-extrabold cursor-pointer hover:text-blue-600 transition-colors py-5"
+            className="shrink-0 whitespace-nowrap flex items-center gap-2 text-gray-700 font-extrabold cursor-pointer hover:text-blue-600 transition-colors py-4 sm:py-5"
           >
             <HiOutlineSparkles className="text-blue-400 text-xl" />
             <span className="text-base uppercase tracking-wide"> AI Gợi ý</span>

@@ -51,8 +51,9 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						<label htmlFor="checkout-1" className="text-sm font-semibold text-gray-700">Đường / số nhà</label>
 						<input id="checkout-1"
 							{...register('shippingAddress.street')}
+							autoComplete="address-line1"
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-							placeholder="123 Nguyễn Văn A"
+							placeholder="123 Nguyễn Văn A…"
 						/>
 						{errors.shippingAddress?.street && (
 							<p className="text-xs text-red-500">{errors.shippingAddress.street.message}</p>
@@ -63,8 +64,9 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						<label htmlFor="checkout-2" className="text-sm font-semibold text-gray-700">Thành phố</label>
 						<input id="checkout-2"
 							{...register('shippingAddress.city')}
+							autoComplete="address-level2"
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-							placeholder="Hồ Chí Minh"
+							placeholder="Hồ Chí Minh…"
 						/>
 						{errors.shippingAddress?.city && (
 							<p className="text-xs text-red-500">{errors.shippingAddress.city.message}</p>
@@ -75,8 +77,9 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						<label htmlFor="checkout-3" className="text-sm font-semibold text-gray-700">Tỉnh / thành</label>
 						<input id="checkout-3"
 							{...register('shippingAddress.state')}
+							autoComplete="address-level1"
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-							placeholder="Quận 1"
+							placeholder="Đồng Nai…"
 						/>
 						{errors.shippingAddress?.state && (
 							<p className="text-xs text-red-500">{errors.shippingAddress.state.message}</p>
@@ -87,8 +90,9 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						<label htmlFor="checkout-4" className="text-sm font-semibold text-gray-700">Quốc gia</label>
 						<input id="checkout-4"
 							{...register('shippingAddress.country')}
+							autoComplete="country-name"
 							className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-							placeholder="Viet Nam"
+							placeholder="Việt Nam…"
 						/>
 						{errors.shippingAddress?.country && (
 							<p className="text-xs text-red-500">{errors.shippingAddress.country.message}</p>
