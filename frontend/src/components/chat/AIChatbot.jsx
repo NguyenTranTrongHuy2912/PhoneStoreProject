@@ -66,7 +66,7 @@ export default function AIChatbot({ isOpen, onClose }) {
           <HiOutlineSparkles className="text-xl" />
           <h3 className="font-bold text-lg">AI Tư Vấn</h3>
         </div>
-        <button
+        <button aria-label="Đóng trợ lý AI"
           onClick={onClose}
           className="p-1 hover:bg-white/20 rounded-full transition-colors"
         >
@@ -114,7 +114,7 @@ export default function AIChatbot({ isOpen, onClose }) {
       {/* Input */}
       <div className="p-4 bg-white border-t border-gray-100">
         <div className="relative flex items-end gap-2">
-          <textarea
+          <textarea aria-label="Câu hỏi cho trợ lý AI"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -123,7 +123,7 @@ export default function AIChatbot({ isOpen, onClose }) {
             rows="1"
             style={{ minHeight: '44px' }}
           />
-          <button
+          <button aria-label="Gửi tin nhắn"
             onClick={handleSend}
             disabled={!input.trim() || isLoading}
             className="absolute right-2 bottom-2 p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"

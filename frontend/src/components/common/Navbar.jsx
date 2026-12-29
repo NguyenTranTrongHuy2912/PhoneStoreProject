@@ -76,7 +76,7 @@ function Navbar() {
   return (
     <nav className="w-full border-b border-gray-200 bg-white sticky top-0 z-50">
       {/* Tầng 1: Main Header */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-10 py-4 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-3">
+      <div className="max-w-[1440px] mx-auto px-10 py-4 flex items-center justify-between">
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-600 shrink-0">
@@ -85,14 +85,11 @@ function Navbar() {
         </Link>
 
         {/* Thanh Tìm kiếm */}
-        <div role="search" className="order-last w-full lg:order-none lg:flex-1 lg:max-w-2xl lg:mx-12 relative">
+        <div className="flex-1 max-w-2xl mx-12 relative hidden lg:block">
           <div className="relative flex items-center">
-            <HiOutlineSearch aria-hidden="true" className="absolute left-4 text-gray-400 text-xl" />
-            <input
-              type="search"
-              aria-label="Tìm kiếm sản phẩm"
-              name="search"
-              autoComplete="off"
+            <HiOutlineSearch className="absolute left-4 text-gray-400 text-xl" />
+            <input aria-label="Tìm kiếm sản phẩm"
+              type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={handleSearchKeyDown}
@@ -109,9 +106,9 @@ function Navbar() {
         </div>
 
         {/* Action Icons & Auth */}
-        <div className="flex items-center gap-3 sm:gap-8 shrink-0">
+        <div className="flex items-center gap-8 shrink-0">
           <div className="flex items-center gap-5 text-gray-600">
-            <HiOutlineHeart className="text-2xl cursor-pointer hover:text-blue-500 transition-colors" />
+            <HiOutlineHeart aria-hidden="true" className="text-2xl text-gray-300" />
             <Link
               to="/cart"
               aria-label={`Giỏ hàng, ${cartItems.length} sản phẩm`}
@@ -132,8 +129,6 @@ function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  aria-label={`Tài khoản ${user.fullname}`}
-                  aria-expanded={showUserMenu}
                   className="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors"
                 >
                   <HiOutlineUser className="text-2xl" />
@@ -196,7 +191,7 @@ function Navbar() {
                 </button>
                 <button
                   onClick={() => navigate('/register')}
-                  className="bg-blue-500 text-white text-sm font-semibold px-4 sm:px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition-all active:scale-95"
+                  className="bg-blue-500 text-white text-sm font-semibold px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition-all active:scale-95"
                 >
                   Đăng ký
                 </button>
@@ -204,6 +199,23 @@ function Navbar() {
             )}
           </div>
         </div>
+
+      </div>
+
+      {/* Tìm kiếm trên màn hình nhỏ */}
+      <div className="lg:hidden px-4 pb-3 flex gap-2">
+        <input
+          type="search"
+          aria-label="Tìm kiếm sản phẩm"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          onKeyDown={handleSearchKeyDown}
+          placeholder="Tìm điện thoại…"
+          className="flex-1 min-w-0 px-4 py-2 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 text-base"
+        />
+        <button type="button" onClick={handleSearch} className="shrink-0 bg-blue-500 hover:bg-blue-600 text-white px-4 rounded-full text-sm font-medium">
+          Tìm
+        </button>
       </div>
 
       {/* Tầng 2: Navigation Links */}
@@ -231,7 +243,7 @@ function Navbar() {
 
           <button
             type="button"
-            aria-expanded={isChatOpen}
+            aria-expanded={isChatOpen} 
             onClick={() => setIsChatOpen(!isChatOpen)}
             className="flex items-center gap-2 text-gray-700 font-extrabold cursor-pointer hover:text-blue-600 transition-colors py-5"
           >

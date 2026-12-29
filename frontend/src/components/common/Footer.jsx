@@ -90,14 +90,11 @@ function Footer() {
           <div className="flex shadow-sm">
             <input
               type="email"
-              name="email"
               aria-label="Email nhận tin"
-              autoComplete="email"
-              spellCheck={false}
               placeholder="Email của bạn"
               className="flex-1 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm"
             />
-            <button className="bg-blue-500 text-white px-6 py-2.5 rounded-r-lg font-bold text-sm hover:bg-blue-600 transition-colors">
+            <button type="button" disabled title="Tính năng sắp có" className="bg-blue-500 text-white px-6 py-2.5 rounded-r-lg font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed">
               Gửi
             </button>
           </div>
@@ -109,9 +106,9 @@ function Footer() {
         <div className="max-w-[1440px] mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-gray-500">
           <p>© {new Date().getFullYear()} PhoneStore. All rights reserved.</p>
           <div className="flex gap-8">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Contact Us</span>
+            <span className="hover:text-blue-600 cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-blue-600 cursor-pointer">Terms of Service</span>
+            <span className="hover:text-blue-600 cursor-pointer">Contact Us</span>
           </div>
         </div>
       </div>
