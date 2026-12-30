@@ -138,7 +138,7 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 
 				{/* VNPay option - nổi bật */}
 				<label
-					className={`flex items-center gap-4 border-2 rounded-xl px-5 py-4 cursor-pointer transition-all ${
+					className={`flex items-center gap-4 border-2 rounded-xl px-5 py-4 cursor-pointer transition ${
 						selectedMethod === PAYMENT_METHODS.VNPAY
 							? 'border-[#0066cc] bg-blue-50 shadow-md'
 							: 'border-dashed border-[#0066cc]/40 hover:border-[#0066cc] hover:bg-blue-50/50'
@@ -181,7 +181,7 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						disabled={isBusy}
 						className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-full transition-colors disabled:opacity-60"
 					>
-						{isBusy ? 'Đang xử lý...' : 'Đặt hàng'}
+						{isBusy ? 'Đang xử lý…' : 'Đặt hàng'}
 					</button>
 				)}
 
@@ -191,12 +191,12 @@ function CheckoutForm({ onSubmit, onVnpaySubmit, isSubmitting }) {
 						type="button"
 						onClick={handleVnpayClick}
 						disabled={isBusy}
-						className="w-full flex items-center justify-center gap-3 bg-[#0066cc] hover:bg-[#0055aa] text-white font-bold py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl disabled:opacity-60 active:scale-[0.98]"
+						className="w-full flex items-center justify-center gap-3 bg-[#0066cc] hover:bg-[#0055aa] text-white font-bold py-3.5 rounded-full transition shadow-lg hover:shadow-xl disabled:opacity-60 active:scale-[0.98]"
 					>
 						<div className="w-7 h-5 bg-white rounded flex items-center justify-center">
 							<span className="text-[#0066cc] text-[8px] font-black leading-none">VN<br/>PAY</span>
 						</div>
-						{isBusy ? 'Đang chuyển hướng...' : 'Thanh toán qua VNPay'}
+						{isBusy ? 'Đang chuyển hướng…' : 'Thanh toán qua VNPay'}
 					</button>
 				)}
 			</div>

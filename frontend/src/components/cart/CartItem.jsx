@@ -15,10 +15,10 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
 				to={`/products/${productId}`}
 				className="w-full md:w-32 h-32 bg-gray-50 rounded-xl flex items-center justify-center"
 			>
-				<img
+				<img width="96" height="96" loading="lazy"
 					src={imageSrc}
 					alt={name}
-					className="max-h-24 object-contain"
+					className="h-24 w-full object-contain"
 					onError={(event) => {
 						event.currentTarget.src = '/logo-grid.svg';
 					}}
