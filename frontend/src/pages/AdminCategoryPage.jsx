@@ -149,7 +149,7 @@ function AdminCategoryPage() {
             >
               {!editingId && <HiOutlinePlus />}
               {isBusy
-                ? 'Đang lưu...'
+                ? 'Đang lưu…'
                 : editingId
                 ? 'Cập nhật danh mục'
                 : 'Tạo danh mục'}

@@ -130,7 +130,7 @@ function AdminProductPage() {
             <input aria-label="Tìm sản phẩm"
               value={search}
               onChange={(e) => { setSearch(e.target.value); handleFilterChange(); }}
-              placeholder="Tìm kiếm sản phẩm..."
+              placeholder="Tìm kiếm sản phẩm…"
               className="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
             />
           </div>
@@ -202,7 +202,7 @@ function AdminProductPage() {
                       <td className="px-6 py-3.5">
                         <div className="flex items-center gap-3">
                           {thumb ? (
-                            <img
+                            <img width="40" height="40" loading="lazy"
                               src={thumb}
                               alt={product.name}
                               className="w-10 h-10 rounded-lg object-cover border border-gray-100 flex-shrink-0"

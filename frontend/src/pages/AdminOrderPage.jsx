@@ -72,7 +72,7 @@ function AdminOrderPage() {
             <input aria-label="Tìm đơn hàng"
               value={search}
               onChange={(e) => { setSearch(e.target.value); handleFilterChange(); }}
-              placeholder="Tìm theo mã đơn, tên khách hàng..."
+              placeholder="Tìm theo mã đơn, tên khách hàng…"
               className="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
             />
           </div>
