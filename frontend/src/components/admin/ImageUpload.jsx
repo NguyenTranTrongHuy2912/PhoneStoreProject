@@ -41,36 +41,38 @@ function ImageUpload({ images = [], onAdd, onRemove, uploading = false }) {
   return (
     <div className="space-y-3">
       {/* Drop zone */}
-      <div
+      <button
+        type="button"
+        disabled={uploading}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
-        className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
+        className={`block w-full border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
           dragOver
             ? 'border-indigo-400 bg-indigo-50'
             : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50'
         }`}
       >
         <HiOutlineCloudUpload className="mx-auto text-3xl text-gray-400 mb-2" />
-        <p className="text-sm text-gray-600 font-medium">
+        <span className="block text-sm text-gray-600 font-medium">
           {uploading ? 'Đang tải lên...' : 'Kéo ảnh vào đây hoặc click để chọn'}
-        </p>
-        <p className="text-xs text-gray-400 mt-1">JPG, PNG, WebP — tối đa 5MB mỗi ảnh</p>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          className="hidden"
-          onChange={(e) => handleFiles(e.target.files)}
-          disabled={uploading}
-        />
-      </div>
+        </span>
+        <span className="block text-xs text-gray-400 mt-1">JPG, PNG, WebP — tối đa 5MB mỗi ảnh</span>
+      </button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        className="hidden"
+        onChange={(e) => handleFiles(e.target.files)}
+        disabled={uploading}
+      />
 
       {/* Validation errors */}
       {errors.length > 0 && (
-        <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 space-y-1">
+        <div role="alert" className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 space-y-1">
           {errors.map((err, i) => (
             <p key={i} className="text-xs text-red-600">{err}</p>
           ))}
@@ -91,8 +93,8 @@ function ImageUpload({ images = [], onAdd, onRemove, uploading = false }) {
               <button
                 type="button"
                 onClick={() => onRemove(i)}
-                className="absolute top-1 right-1 p-1 bg-black/60 hover:bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-all"
-                aria-label="Xóa ảnh"
+                className="absolute top-1 right-1 p-1 bg-black/60 hover:bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+                aria-label={`Xóa ảnh ${i + 1}`}
               >
                 <HiX className="text-xs" />
               </button>
