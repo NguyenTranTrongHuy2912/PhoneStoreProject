@@ -23,7 +23,7 @@ function Pagination({ page, totalPages, onPageChange }) {
   let prev = null;
   for (const p of pages) {
     if (prev !== null && p - prev > 1) {
-      withEllipsis.push('...');
+      withEllipsis.push('…');
     }
     withEllipsis.push(p);
     prev = p;
@@ -41,7 +41,7 @@ function Pagination({ page, totalPages, onPageChange }) {
       </button>
 
       {withEllipsis.map((item, i) =>
-        item === '...' ? (
+        item === '…' ? (
           <span key={`ellipsis-${i}`} className="px-2 text-gray-400 text-sm">…</span>
         ) : (
           <button

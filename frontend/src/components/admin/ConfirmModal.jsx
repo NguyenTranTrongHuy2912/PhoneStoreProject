@@ -39,7 +39,7 @@ function ConfirmModal({
                 : 'bg-amber-500 hover:bg-amber-600'
             }`}
           >
-            {loading ? 'Đang xử lý...' : confirmLabel}
+            {loading ? 'Đang xử lý…' : confirmLabel}
           </button>
         </div>
       </div>

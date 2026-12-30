@@ -59,7 +59,7 @@ function AdminLayout({ title, subtitle, children, actions }) {
               to={item.path}
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${isActive
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition duration-150 ${isActive
                   ? 'bg-indigo-500 text-white shadow-md shadow-indigo-900/30'
                   : 'text-indigo-200 hover:bg-white/10 hover:text-white'
                 }`
@@ -76,14 +76,14 @@ function AdminLayout({ title, subtitle, children, actions }) {
       <div className="px-3 py-4 border-t border-white/10 space-y-1">
         <NavLink
           to="/"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-white/10 hover:text-white transition-all"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-white/10 hover:text-white transition"
         >
           <HiOutlineHome className="text-lg" />
           <span>Về trang chủ</span>
         </NavLink>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-red-500/20 hover:text-red-300 transition-all"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-indigo-200 hover:bg-red-500/20 hover:text-red-300 transition"
         >
           <HiOutlineLogout className="text-lg" />
           <span>Đăng xuất</span>

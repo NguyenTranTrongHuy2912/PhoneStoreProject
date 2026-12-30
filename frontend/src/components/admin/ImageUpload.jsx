@@ -56,7 +56,7 @@ function ImageUpload({ images = [], onAdd, onRemove, uploading = false }) {
       >
         <HiOutlineCloudUpload className="mx-auto text-3xl text-gray-400 mb-2" />
         <span className="block text-sm text-gray-600 font-medium">
-          {uploading ? 'Đang tải lên...' : 'Kéo ảnh vào đây hoặc click để chọn'}
+          {uploading ? 'Đang tải lên…' : 'Kéo ảnh vào đây hoặc click để chọn'}
         </span>
         <span className="block text-xs text-gray-400 mt-1">JPG, PNG, WebP — tối đa 5MB mỗi ảnh</span>
       </button>
@@ -84,7 +84,7 @@ function ImageUpload({ images = [], onAdd, onRemove, uploading = false }) {
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
           {images.map((src, i) => (
             <div key={i} className="relative group rounded-xl overflow-hidden aspect-square border border-gray-200">
-              <img
+              <img width="100" height="100" loading="lazy"
                 src={src}
                 alt={`Ảnh ${i + 1}`}
                 className="w-full h-full object-cover"

@@ -196,7 +196,7 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
               {...register('description')}
               rows={3}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none transition-shadow"
-              placeholder="Mô tả chi tiết về sản phẩm..."
+              placeholder="Mô tả chi tiết về sản phẩm…"
             />
           </div>
         </div>
@@ -291,7 +291,7 @@ function ProductFormModal({ isOpen, onClose, onSubmit, product = null, loading =
             disabled={loading || uploading}
             className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors disabled:opacity-60 shadow-sm"
           >
-            {loading ? 'Đang lưu...' : isEdit ? 'Cập nhật sản phẩm' : 'Tạo sản phẩm'}
+            {loading ? 'Đang lưu…' : isEdit ? 'Cập nhật sản phẩm' : 'Tạo sản phẩm'}
           </button>
         </div>
       </form>
