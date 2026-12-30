@@ -19,7 +19,7 @@ function ToastContainer() {
   const { notifications, removeNotification } = useNotificationStore();
 
   return (
-    <div className="fixed top-6 right-6 z-[999] flex flex-col gap-3">
+    <div role="status" aria-live="polite" className="fixed top-6 right-6 z-[999] flex flex-col gap-3">
       {notifications.map((notification) => {
         const Icon = iconMap[notification.type] || HiOutlineInformationCircle;
         const color = colorMap[notification.type] || colorMap.info;
