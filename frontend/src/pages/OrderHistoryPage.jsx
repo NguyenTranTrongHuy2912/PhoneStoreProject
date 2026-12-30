@@ -19,15 +19,15 @@ function OrderHistoryPage() {
       <div className="max-w-[1100px] mx-auto px-10 py-10 space-y-6">
         <div className="flex items-center gap-3 text-gray-900">
           <HiOutlineReceiptTax className="text-2xl text-blue-500" />
-          <h1 className="text-2xl font-bold">Lich su don hang</h1>
+          <h1 className="text-2xl font-bold">Lịch sử đơn hàng</h1>
         </div>
 
-        {isLoading && <div className="text-gray-500">Dang tai don hang...</div>}
-        {isError && <div className="text-red-500">Khong the tai don hang.</div>}
+        {isLoading && <div className="text-gray-500">Đang tải đơn hàng…</div>}
+        {isError && <div className="text-red-500">Không thể tải đơn hàng.</div>}
 
         {!isLoading && !isError && orders.length === 0 && (
           <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center text-gray-500">
-            Ban chua co don hang nao.
+            Bạn chưa có đơn hàng nào.
           </div>
         )}
 
@@ -36,7 +36,7 @@ function OrderHistoryPage() {
             <div key={order._id} className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <p className="text-sm text-gray-500">Ma don: {order._id}</p>
+                  <p className="text-sm text-gray-500">Mã đơn: {order._id}</p>
                   <p className="text-sm text-gray-400">{formatDateTime(order.createdAt)}</p>
                 </div>
                 <div className="flex items-center gap-4">
@@ -49,7 +49,7 @@ function OrderHistoryPage() {
                 </div>
               </div>
               <div className="mt-4 text-sm text-gray-600">
-                {order.items.length} san pham
+                {order.items.length} sản phẩm
               </div>
             </div>
           ))}

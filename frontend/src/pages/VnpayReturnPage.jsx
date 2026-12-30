@@ -86,7 +86,7 @@ function VnpayReturnPage() {
       <div className="bg-gray-50 min-h-screen flex items-center justify-center">
         <div className="text-center space-y-4">
           <div className="w-14 h-14 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-gray-600 font-medium">Đang xác nhận thanh toán VNPay...</p>
+          <p className="text-gray-600 font-medium">Đang xác nhận thanh toán VNPay…</p>
         </div>
       </div>
     );
