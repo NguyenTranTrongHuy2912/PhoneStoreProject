@@ -123,7 +123,7 @@ function ProfilePage() {
               disabled={isSubmitting || updateProfileMutation.isPending}
               className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-colors disabled:opacity-60"
             >
-              {updateProfileMutation.isPending ? 'Dang cap nhat...' : 'Luu thay doi'}
+              {updateProfileMutation.isPending ? 'Dang cap nhat…' : 'Luu thay doi'}
             </button>
           </form>
         </div>

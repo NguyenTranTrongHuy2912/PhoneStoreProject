@@ -74,7 +74,7 @@ function RegisterPage() {
                 {...register('fullname')}
                 type="text"
                 placeholder="Nguyen Van A"
-                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.fullname ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -90,7 +90,7 @@ function RegisterPage() {
                 {...register('email')}
                 type="email"
                 placeholder="example@email.com"
-                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.email ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -106,7 +106,7 @@ function RegisterPage() {
                 {...register('phone')}
                 type="tel"
                 placeholder="0386123456"
-                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.phone ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -122,7 +122,7 @@ function RegisterPage() {
                 {...register('password')}
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
-                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.password ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -149,7 +149,7 @@ function RegisterPage() {
                 {...register('confirmPassword')}
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="••••••••"
-                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.confirmPassword ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -188,9 +188,9 @@ function RegisterPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-900/10 transition-all active:scale-[0.98]"
+            className="w-full bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-900/10 transition active:scale-[0.98]"
           >
-            {isLoading ? 'Đang đăng ký...' : 'Đăng ký'}
+            {isLoading ? 'Đang đăng ký…' : 'Đăng ký'}
           </button>
         </form>
 
@@ -206,13 +206,13 @@ function RegisterPage() {
         <div className="grid grid-cols-2 gap-4">
           <button
             type="button"
-            className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all font-semibold text-gray-700"
+            className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition font-semibold text-gray-700"
           >
             <FcGoogle size={20} /> Google
           </button>
           <button
             type="button"
-            className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all font-semibold text-gray-700"
+            className="flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition font-semibold text-gray-700"
           >
             <FaPhoneAlt size={20} className="text-black" /> Số điện thoại
           </button>

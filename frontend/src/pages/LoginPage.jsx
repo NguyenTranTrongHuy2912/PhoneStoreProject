@@ -67,7 +67,7 @@ function LoginPage() {
                 {...register('email')}
                 type="email"
                 placeholder="example@email.com"
-                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.email ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -84,7 +84,7 @@ function LoginPage() {
                 {...register('password')}
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
-                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-gray-300 ${
+                className={`w-full pl-12 pr-12 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition placeholder:text-gray-300 ${
                   errors.password ? 'border-red-500' : 'border-gray-200 focus:border-blue-500'
                 }`}
               />
@@ -110,9 +110,9 @@ function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-900/10 transition-all active:scale-[0.98]"
+            className="w-full bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-900/10 transition active:scale-[0.98]"
           >
-            {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
+            {isLoading ? 'Đang đăng nhập…' : 'Đăng nhập'}
           </button>
         </form>
 
