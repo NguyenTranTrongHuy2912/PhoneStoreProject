@@ -188,10 +188,10 @@ function ProductDetailPage() {
           {/* Left — Images */}
           <div className="space-y-4">
             <div className="bg-gray-50 rounded-2xl p-6 flex items-center justify-center min-h-[300px]">
-              <img
+              <img width="320" height="320" fetchPriority="high"
                 src={imageSrc}
                 alt={product.name}
-                className="max-h-80 object-contain transition-opacity duration-200"
+                className="h-80 w-full object-contain transition-opacity duration-200"
                 onError={(e) => { e.currentTarget.src = '/logo-grid.svg'; }}
               />
             </div>
@@ -209,7 +209,7 @@ function ProductDetailPage() {
                         : 'border-gray-200 hover:border-blue-300'
                     }`}
                   >
-                    <img
+                    <img width="64" height="64" loading="lazy"
                       src={img}
                       alt={`Ảnh ${index + 1}`}
                       className="w-full h-full object-contain"
@@ -260,7 +260,7 @@ function ProductDetailPage() {
                       key={`${variant.color}-${variant.storage}-${index}`}
                       type="button"
                       onClick={() => setSelectedVariantIndex(index)}
-                      className={`px-4 py-2 rounded-xl border text-sm font-semibold transition-all ${
+                      className={`px-4 py-2 rounded-xl border text-sm font-semibold transition ${
                         selectedVariantIndex === index
                           ? 'bg-blue-600 text-white border-blue-600 shadow-md'
                           : 'border-gray-200 text-gray-600 hover:border-blue-400 hover:text-blue-600'
@@ -307,7 +307,7 @@ function ProductDetailPage() {
                 type="button"
                 onClick={handleBuyNow}
                 disabled={!displayPrice}
-                className="flex-1 bg-red-500 hover:bg-red-600 active:scale-95 text-white font-bold py-3.5 rounded-full transition-all shadow-lg shadow-red-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm"
+                className="flex-1 bg-red-500 hover:bg-red-600 active:scale-95 text-white font-bold py-3.5 rounded-full transition shadow-lg shadow-red-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm"
               >
                 Mua ngay
               </button>
@@ -315,7 +315,7 @@ function ProductDetailPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={!displayPrice}
-                className="flex-1 flex items-center justify-center gap-2 border-2 border-blue-500 text-blue-600 hover:bg-blue-50 active:scale-95 font-bold py-3.5 rounded-full transition-all text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 flex items-center justify-center gap-2 border-2 border-blue-500 text-blue-600 hover:bg-blue-50 active:scale-95 font-bold py-3.5 rounded-full transition text-sm disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <HiOutlineShoppingCart className="text-lg" />
                 Thêm vào giỏ
@@ -428,7 +428,7 @@ function ProductDetailPage() {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   rows={4}
-                  placeholder="Chia sẻ cảm nhận về sản phẩm..."
+                  placeholder="Chia sẻ cảm nhận về sản phẩm…"
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
                 />
                 <button
@@ -437,7 +437,7 @@ function ProductDetailPage() {
                   disabled={createReviewMutation.isPending}
                   className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-8 py-3 rounded-full transition-colors disabled:opacity-60"
                 >
-                  {createReviewMutation.isPending ? 'Đang gửi...' : 'Gửi đánh giá'}
+                  {createReviewMutation.isPending ? 'Đang gửi…' : 'Gửi đánh giá'}
                 </button>
               </>
             )}

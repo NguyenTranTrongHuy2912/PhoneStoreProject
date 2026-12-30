@@ -16,7 +16,9 @@ export default function AIChatbot({ isOpen, onClose }) {
 
   // Cuộn xuống tin nhắn mới nhất
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
   };
 
   useEffect(() => {
@@ -118,7 +120,7 @@ export default function AIChatbot({ isOpen, onClose }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Hỏi về sản phẩm..."
+            placeholder="Hỏi về sản phẩm…"
             className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none max-h-32"
             rows="1"
             style={{ minHeight: '44px' }}

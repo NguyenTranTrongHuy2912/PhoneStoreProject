@@ -31,10 +31,10 @@ function ProductCard({ product, onAddToCart }) {
     <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
       <Link to={`/products/${product._id}`} className="block">
         <div className="bg-gray-50 p-6 flex items-center justify-center h-52">
-          <img
+          <img width="160" height="160" loading="lazy"
             src={imageSrc}
             alt={product.name}
-            className="max-h-40 object-contain"
+            className="h-40 w-full object-contain"
             onError={(event) => {
               event.currentTarget.src = '/logo-grid.svg';
             }}

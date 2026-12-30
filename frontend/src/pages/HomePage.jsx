@@ -45,13 +45,13 @@ function HeroSection() {
           <div className="flex flex-wrap gap-4">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-400/40 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-2xl transition shadow-lg shadow-blue-500/30 hover:shadow-blue-400/40 hover:-translate-y-0.5"
             >
               Mua sắm ngay <HiArrowRight className="text-lg" />
             </Link>
             <Link
               to="/products?brand=Apple"
-              className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-bold px-8 py-4 rounded-2xl transition-all hover:bg-white/10"
+              className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-bold px-8 py-4 rounded-2xl transition hover:bg-white/10"
             >
               Xem iPhone mới
             </Link>
@@ -80,7 +80,7 @@ function HeroSection() {
               <Link
                 key={brand}
                 to={`/products?brand=${brand}`}
-                className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-center hover:bg-white/20 transition-all hover:-translate-y-1"
+                className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-center hover:bg-white/20 transition hover:-translate-y-1"
               >
                 <div className="text-3xl mb-2 flex items-center justify-center">
                   {brand === 'Apple' ? <FaApple /> : brand === 'Samsung' ? <SiSamsung /> : <SiXiaomi />}
@@ -143,7 +143,7 @@ function BrandsSection() {
             <Link
               key={brand.name}
               to={`/products?brand=${brand.name}`}
-              className="group flex flex-col items-center gap-3 p-5 bg-white border border-gray-100 rounded-2xl hover:border-blue-200 hover:shadow-lg transition-all hover:-translate-y-1"
+              className="group flex flex-col items-center gap-3 p-5 bg-white border border-gray-100 rounded-2xl hover:border-blue-200 hover:shadow-lg transition hover:-translate-y-1"
             >
               <div className={`w-14 h-14 bg-gradient-to-br ${brand.color} rounded-xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform`}>
                 {brand.emoji}
@@ -164,13 +164,13 @@ function HomeProductCard({ product, onAddToCart }) {
   const rating = product?.ratings?.average || 0;
 
   return (
-    <div className="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+    <div className="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition hover:-translate-y-1">
       <Link to={`/products/${product._id}`} className="block">
         <div className="relative bg-gray-50 p-6 flex items-center justify-center h-48 overflow-hidden">
-          <img
+          <img width="144" height="144" loading="lazy"
             src={imageSrc}
             alt={product.name}
-            className="max-h-36 object-contain group-hover:scale-105 transition-transform duration-300"
+            className="h-36 w-full object-contain group-hover:scale-105 transition-transform duration-300"
             onError={(e) => { e.currentTarget.src = '/logo-grid.svg'; }}
           />
           {/* Brand badge */}
@@ -201,7 +201,7 @@ function HomeProductCard({ product, onAddToCart }) {
           <button
             type="button"
             onClick={() => onAddToCart?.(product)}
-            className="flex items-center gap-1.5 bg-blue-500 hover:bg-blue-600 active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl transition-all"
+            className="flex items-center gap-1.5 bg-blue-500 hover:bg-blue-600 active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl transition"
           >
             <HiOutlineShoppingCart className="text-sm" />
             Thêm
@@ -346,7 +346,7 @@ function HomePage() {
           <div className="flex items-center justify-center py-20">
             <div className="flex flex-col items-center gap-4">
               <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              <div className="text-sm text-gray-500 font-medium">Đang tải sản phẩm...</div>
+              <div className="text-sm text-gray-500 font-medium">Đang tải sản phẩm…</div>
             </div>
           </div>
         )}
@@ -420,7 +420,7 @@ function HomePage() {
           <button
             type="button"
             onClick={() => navigate('/products')}
-            className="inline-flex items-center gap-3 bg-white text-blue-700 font-black text-lg px-10 py-4 rounded-2xl hover:bg-blue-50 transition-all shadow-2xl hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 bg-white text-blue-700 font-black text-lg px-10 py-4 rounded-2xl hover:bg-blue-50 transition shadow-2xl hover:-translate-y-0.5"
           >
             Xem tất cả sản phẩm <HiArrowRight className="text-xl" />
           </button>
