@@ -80,7 +80,7 @@ function Navbar() {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-600 shrink-0">
-          <img src="/favicon.svg" alt="PhoneStore" className="w-8 h-8" />
+          <img width="32" height="32" src="/favicon.svg" alt="PhoneStore" className="w-8 h-8" />
           <span className="hidden min-[440px]:inline">PhoneStore</span>
         </Link>
 
@@ -93,8 +93,8 @@ function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={handleSearchKeyDown}
-              placeholder="Tìm kiếm tên điện thoại, thương hiệu..."
-              className="w-full pl-12 pr-28 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all text-sm"
+              placeholder="Tìm kiếm tên điện thoại, thương hiệu…"
+              className="w-full pl-12 pr-28 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition text-sm"
             />
             <button
               onClick={handleSearch}
@@ -191,7 +191,7 @@ function Navbar() {
                 </button>
                 <button
                   onClick={() => navigate('/register')}
-                  className="bg-blue-500 text-white text-sm font-semibold whitespace-nowrap px-3 sm:px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition-all active:scale-95"
+                  className="bg-blue-500 text-white text-sm font-semibold whitespace-nowrap px-3 sm:px-7 py-2.5 rounded-full hover:bg-blue-600 shadow-md transition active:scale-95"
                 >
                   Đăng ký
                 </button>

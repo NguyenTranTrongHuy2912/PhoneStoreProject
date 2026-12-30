@@ -47,7 +47,7 @@ function Footer() {
         {/* Cột 1: Giới thiệu */}
         <div className="space-y-6">
           <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-600">
-            <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+            <img width="32" height="32" loading="lazy" src="/favicon.svg" alt="Logo" className="w-8 h-8" />
             <span>PhoneStore</span>
           </Link>
           <p className="text-gray-500 text-sm leading-relaxed">
