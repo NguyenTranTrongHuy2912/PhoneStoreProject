@@ -7,6 +7,28 @@ import {
 } from 'react-icons/hi';
 import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
 
+// Các đường dẫn chưa có trang riêng sẽ hiện NotFoundPage (route "*")
+const LINK_CLASS = 'hover:text-blue-600 transition-colors';
+
+const SOCIALS = [
+  { name: 'Facebook', to: '/facebook', Icon: FaFacebook, hover: 'hover:text-[#1877f2]' },
+  { name: 'Instagram', to: '/instagram', Icon: FaInstagram, hover: 'hover:[&>svg]:fill-[url(#instagram-gradient)]' },
+  { name: 'YouTube', to: '/youtube', Icon: FaYoutube, hover: 'hover:text-[#ff0000]' },
+];
+
+const POLICIES = [
+  { label: 'Chính sách bảo mật', to: '/privacy-policy' },
+  { label: 'Điều khoản dịch vụ', to: '/terms-of-service' },
+  { label: 'Thông tin giao hàng', to: '/shipping-info' },
+  { label: 'Chính sách đổi trả', to: '/return-policy' },
+];
+
+const BOTTOM_LINKS = [
+  { label: 'Privacy Policy', to: '/privacy-policy' },
+  { label: 'Terms of Service', to: '/terms-of-service' },
+  { label: 'Contact Us', to: '/contact' },
+];
+
 function Footer() {
   return (
     <footer className="w-full bg-white border-t border-gray-200 mt-20">
@@ -53,10 +75,22 @@ function Footer() {
           <p className="text-gray-500 text-sm leading-relaxed">
             PhoneStore tự hào là đơn vị bán lẻ thiết bị công nghệ hàng đầu, mang đến trải nghiệm mua sắm thông minh và an tâm nhất cho người tiêu dùng Việt Nam.
           </p>
+          {/* Dải màu dùng cho biểu tượng Instagram khi rê chuột */}
+          <svg aria-hidden="true" className="absolute w-0 h-0">
+            <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#feda75" />
+              <stop offset="25%" stopColor="#fa7e1e" />
+              <stop offset="50%" stopColor="#d62976" />
+              <stop offset="75%" stopColor="#962fbf" />
+              <stop offset="100%" stopColor="#4f5bd5" />
+            </linearGradient>
+          </svg>
           <div className="flex gap-4 text-2xl text-gray-400">
-            <FaFacebook aria-hidden="true" />
-            <FaInstagram aria-hidden="true" />
-            <FaYoutube aria-hidden="true" />
+            {SOCIALS.map(({ name, to, Icon, hover }) => (
+              <Link key={name} to={to} aria-label={name} className={`transition-colors ${hover}`}>
+                <Icon aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </div>
 
@@ -66,9 +100,9 @@ function Footer() {
           <ul className="space-y-4 text-gray-500 text-sm">
             <li><Link to="/products?brand=Apple" className="hover:text-blue-600">Điện thoại iPhone</Link></li>
             <li><Link to="/products?brand=Samsung" className="hover:text-blue-600">Điện thoại Samsung</Link></li>
-            <li>Laptop & Tablet</li>
+            <li><Link to="/laptop-tablet" className={LINK_CLASS}>Laptop & Tablet</Link></li>
             <li><Link to="/products?category=accessories" className="hover:text-blue-600">Phụ kiện chính hãng</Link></li>
-            <li>Máy cũ giá rẻ</li>
+            <li><Link to="/used-phones" className={LINK_CLASS}>Máy cũ giá rẻ</Link></li>
           </ul>
         </div>
 
@@ -76,10 +110,9 @@ function Footer() {
         <div>
           <h4 className="font-bold text-gray-800 mb-6 uppercase tracking-wider text-sm">Chính sách</h4>
           <ul className="space-y-4 text-gray-500 text-sm">
-            <li>Chính sách bảo mật</li>
-            <li>Điều khoản dịch vụ</li>
-            <li>Thông tin giao hàng</li>
-            <li>Chính sách đổi trả</li>
+            {POLICIES.map(({ label, to }) => (
+              <li key={to}><Link to={to} className={LINK_CLASS}>{label}</Link></li>
+            ))}
           </ul>
         </div>
 
@@ -92,7 +125,7 @@ function Footer() {
               type="email"
               aria-label="Email nhận tin"
               placeholder="Email của bạn"
-              className="flex-1 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm"
+              className="flex-1 min-w-0 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm"
             />
             <button type="button" disabled title="Tính năng sắp có" className="bg-blue-500 text-white px-6 py-2.5 rounded-r-lg font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed">
               Gửi
@@ -106,9 +139,9 @@ function Footer() {
         <div className="max-w-[1440px] mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-gray-500">
           <p>© {new Date().getFullYear()} PhoneStore. All rights reserved.</p>
           <div className="flex gap-8">
-            <span className="hover:text-blue-600 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-blue-600 cursor-pointer">Terms of Service</span>
-            <span className="hover:text-blue-600 cursor-pointer">Contact Us</span>
+            {BOTTOM_LINKS.map(({ label, to }) => (
+              <Link key={to} to={to} className={LINK_CLASS}>{label}</Link>
+            ))}
           </div>
         </div>
       </div>
