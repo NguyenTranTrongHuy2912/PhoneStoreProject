@@ -47,10 +47,10 @@ function ProfilePage() {
     [],
     (updated) => {
       setUser(updated);
-      addNotification({ type: 'success', message: 'Cap nhat thong tin thanh cong' });
+      addNotification({ type: 'success', message: 'Cập nhật thông tin thành công' });
     },
     () => {
-      addNotification({ type: 'error', message: 'Khong the cap nhat thong tin' });
+      addNotification({ type: 'error', message: 'Không thể cập nhật thông tin' });
     }
   );
 
@@ -68,8 +68,8 @@ function ProfilePage() {
         <div className="bg-white border border-gray-200 rounded-2xl p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Thong tin ca nhan</h1>
-              <p className="text-sm text-gray-500">Cap nhat thong tin tai khoan cua ban.</p>
+              <h1 className="text-2xl font-bold text-gray-900">Thông tin cá nhân</h1>
+              <p className="text-sm text-gray-500">Cập nhật thông tin tài khoản của bạn.</p>
             </div>
             {profile?.phone && (
               <div className="text-sm text-gray-500">{formatPhoneNumber(profile.phone)}</div>
@@ -79,7 +79,7 @@ function ProfilePage() {
           <form onSubmit={handleSubmit(handleUpdate)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label htmlFor="profile-1" className="text-sm font-semibold text-gray-700">Ho va ten</label>
+                <label htmlFor="profile-1" className="text-sm font-semibold text-gray-700">Họ và tên</label>
                 <input id="profile-1"
                   {...register('fullname')}
                   className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -90,7 +90,7 @@ function ProfilePage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="profile-2" className="text-sm font-semibold text-gray-700">So dien thoai</label>
+                <label htmlFor="profile-2" className="text-sm font-semibold text-gray-700">Số điện thoại</label>
                 <input id="profile-2"
                   {...register('phone')}
                   className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -110,7 +110,7 @@ function ProfilePage() {
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <label htmlFor="profile-4" className="text-sm font-semibold text-gray-700">Avatar URL</label>
+                <label htmlFor="profile-4" className="text-sm font-semibold text-gray-700">URL ảnh đại diện</label>
                 <input id="profile-4"
                   {...register('avatar')}
                   className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -123,7 +123,7 @@ function ProfilePage() {
               disabled={isSubmitting || updateProfileMutation.isPending}
               className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-colors disabled:opacity-60"
             >
-              {updateProfileMutation.isPending ? 'Dang cap nhat…' : 'Luu thay doi'}
+              {updateProfileMutation.isPending ? 'Đang cập nhật…' : 'Lưu thay đổi'}
             </button>
           </form>
         </div>

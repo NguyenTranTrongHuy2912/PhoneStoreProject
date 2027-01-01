@@ -64,7 +64,7 @@ function ProductCard({ product, onAddToCart }) {
           <span className="text-xs text-gray-400">({ratingCount})</span>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-lg font-bold text-blue-600">
             {price > 0 ? formatPrice(price) : 'Liên hệ'}
           </div>
