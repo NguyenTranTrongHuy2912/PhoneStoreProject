@@ -10,7 +10,7 @@ import { loginSchema } from '@/lib/zod-schemas';
 
 function LoginPage() {
   const navigate = useNavigate();
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, user } = useAuth();
   const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
 
@@ -29,15 +29,15 @@ function LoginPage() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/');
+      navigate(user?.role === 'admin' ? '/admin/dashboard' : '/', { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, navigate]);
 
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
+      // useAuth tự chuyển trang khi thành công, sai thì ở lại đây
       await login(data.email, data.password);
-      navigate('/');
     } catch (error) {
       console.error('Login error:', error);
     } finally {

@@ -46,8 +46,8 @@ function RegisterPage() {
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
+      // useAuth tự chuyển trang khi thành công, lỗi thì ở lại đây
       await registerUser(data.fullname, data.email, data.password, data.phone);
-      navigate('/');
     } catch (error) {
       console.error('Register error:', error);
     } finally {

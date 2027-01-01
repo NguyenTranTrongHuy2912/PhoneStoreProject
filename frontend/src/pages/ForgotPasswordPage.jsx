@@ -79,30 +79,30 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[80vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-white">
+        <h2 className="text-center text-3xl font-bold text-gray-900">
           Khôi phục mật khẩu
         </h2>
-        <p className="mt-2 text-center text-sm text-neutral-400">
+        <p className="mt-2 text-center text-sm text-gray-500 font-medium">
           Hoặc{' '}
-          <Link to="/login" className="font-medium text-primary hover:text-primary/80 transition-colors">
+          <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700 transition-colors">
             quay lại đăng nhập
           </Link>
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-neutral-800 py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-neutral-700">
+        <div className="bg-white py-8 px-5 sm:px-10 shadow-sm rounded-2xl border border-gray-200">
           {step === 1 ? (
             <form className="space-y-6" onSubmit={handleSendOtp}>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-neutral-300">
+                <label htmlFor="email" className="block text-sm font-semibold text-gray-700">
                   Địa chỉ Email
                 </label>
-                <div className="mt-1 relative rounded-md shadow-sm">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-neutral-500" />
+                <div className="mt-1.5 relative">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <Mail className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
                     id="email"
@@ -112,7 +112,7 @@ const ForgotPasswordPage = () => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm bg-neutral-700 border-neutral-600 rounded-md text-white placeholder-neutral-400 py-2.5 transition-colors"
+                    className="block w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -122,7 +122,7 @@ const ForgotPasswordPage = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-neutral-900 bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="w-full flex items-center justify-center py-3.5 px-4 bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg shadow-blue-900/10 transition active:scale-[0.98]"
                 >
                   {loading ? (
                     <Loader className="w-5 h-5 animate-spin" />
@@ -137,12 +137,12 @@ const ForgotPasswordPage = () => {
           ) : (
             <form className="space-y-6" onSubmit={handleResetPassword}>
               <div>
-                <label htmlFor="otp" className="block text-sm font-medium text-neutral-300">
+                <label htmlFor="otp" className="block text-sm font-semibold text-gray-700">
                   Mã xác nhận (OTP)
                 </label>
-                <div className="mt-1 relative rounded-md shadow-sm">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <KeyRound className="h-5 w-5 text-neutral-500" />
+                <div className="mt-1.5 relative">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <KeyRound className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
                     id="otp"
@@ -154,19 +154,19 @@ const ForgotPasswordPage = () => {
                     required
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
-                    className="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm bg-neutral-700 border-neutral-600 rounded-md text-white placeholder-neutral-400 py-2.5 transition-colors"
+                    className="block w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                     placeholder="Nhập mã 6 chữ số"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="newPassword" className="block text-sm font-medium text-neutral-300">
+                <label htmlFor="newPassword" className="block text-sm font-semibold text-gray-700">
                   Mật khẩu mới
                 </label>
-                <div className="mt-1 relative rounded-md shadow-sm">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-neutral-500" />
+                <div className="mt-1.5 relative">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <Lock className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
                     id="newPassword"
@@ -176,22 +176,22 @@ const ForgotPasswordPage = () => {
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm bg-neutral-700 border-neutral-600 rounded-md text-white placeholder-neutral-400 py-2.5 transition-colors"
+                    className="block w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                     placeholder="Nhập mật khẩu mới"
                   />
                 </div>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-gray-500">
                   Từ {PASSWORD_MIN_LENGTH} đến {PASSWORD_MAX_LENGTH} ký tự
                 </p>
               </div>
 
               <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-neutral-300">
+                <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700">
                   Xác nhận mật khẩu
                 </label>
-                <div className="mt-1 relative rounded-md shadow-sm">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-neutral-500" />
+                <div className="mt-1.5 relative">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <Lock className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
                     id="confirmPassword"
@@ -200,7 +200,7 @@ const ForgotPasswordPage = () => {
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm bg-neutral-700 border-neutral-600 rounded-md text-white placeholder-neutral-400 py-2.5 transition-colors"
+                    className="block w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                     placeholder="Xác nhận mật khẩu mới"
                   />
                 </div>
@@ -210,7 +210,7 @@ const ForgotPasswordPage = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-neutral-900 bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="w-full flex items-center justify-center py-3.5 px-4 bg-[#2d6289] hover:bg-[#244e6d] disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg shadow-blue-900/10 transition active:scale-[0.98]"
                 >
                   {loading ? (
                     <Loader className="w-5 h-5 animate-spin" />
@@ -220,7 +220,7 @@ const ForgotPasswordPage = () => {
                 </button>
               </div>
 
-              <p className="text-center text-sm text-neutral-400">
+              <p className="text-center text-sm text-gray-500">
                 Không nhận được mã hoặc nhập sai email?{' '}
                 <button
                   type="button"
@@ -230,7 +230,7 @@ const ForgotPasswordPage = () => {
                     setNewPassword('');
                     setConfirmPassword('');
                   }}
-                  className="font-medium text-primary hover:text-primary/80 transition-colors"
+                  className="font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                 >
                   Gửi lại
                 </button>
